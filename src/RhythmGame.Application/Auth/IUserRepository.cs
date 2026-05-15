@@ -1,0 +1,12 @@
+﻿using RhythmGame.Domain.Entities;
+using System;
+
+namespace RhythmGame.Application.Auth
+{
+    public interface IUserRepository
+    {
+        Task<bool> ExistsByUsernameAsync(string username, CancellationToken ct = default);
+
+        Task AddAsync(User user, CancellationToken ct = default);
+    }
+}

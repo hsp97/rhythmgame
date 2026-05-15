@@ -16,6 +16,7 @@ namespace RhythmGame.Infrastructure
         {
             var conn = configuration.GetConnectionString("Postgres") ?? throw new InvalidOperationException("postgres 연결 실패");
 
+            // DB 연결
             services.AddDbContext<RhythmGameDbContext>(options => options.UseNpgsql(conn));
 
             return services;

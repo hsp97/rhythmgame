@@ -1,0 +1,20 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using RhythmGame.Application.Auth;
+
+namespace RhythmGame.Application
+{
+    // Application usecase 를 DI 컨테이너에 등록
+    // 객체 공유 생명주기 같은 것
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            // AddSingleton 앱 시작시 1번, (캐시, 해시 등)
+            // AddScoped Http 요청마다 (DB컨텍, 각 로직 별)
+            // AddTransient 호출할때마다
+            services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
+
+            return services;
+        }
+    }
+}
