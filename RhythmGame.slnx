@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RhythmGame.Api/RhythmGame.Api.csproj" />
+    <Project Path="src/RhythmGame.Application/RhythmGame.Application.csproj" />
+    <Project Path="src/RhythmGame.Domain/RhythmGame.Domain.csproj" />
+    <Project Path="src/RhythmGame.Infrastructure/RhythmGame.Infrastructure.csproj" />
+  </Folder>
+</Solution>

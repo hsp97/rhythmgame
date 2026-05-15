@@ -1,0 +1,6 @@
+@RhythmGame.Api_HostAddress = http://localhost:5258
+
+GET {{RhythmGame.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
