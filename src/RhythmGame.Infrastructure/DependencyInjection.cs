@@ -1,0 +1,24 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using RhythmGame.Infrastructure.Persistence;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace RhythmGame.Infrastructure
+{
+    public static class DependencyInjection
+    {
+        // this : 확장 메서드 호출, 인스턴스 없이 함수 호출 가능
+        // ex) 기존 DependencyInjection.AddInfrastructure -> AddInfrastructure 으로 호출
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        {
+            var conn = configuration.GetConnectionString("Postgres") ?? throw new InvalidOperationException("postgres 연결 실패");
+
+            services.AddDbContext<RhythmGameDbContext>(options => options.UseNpgsql(conn));
+
+            return services;
+        }
+    }
+}

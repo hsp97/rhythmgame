@@ -1,0 +1,24 @@
+﻿using Microsoft.EntityFrameworkCore;
+using RhythmGame.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace RhythmGame.Infrastructure.Persistence
+{
+    // DB 커넥션 설정
+    public class RhythmGameDbContext : DbContext
+    {
+        public RhythmGameDbContext(DbContextOptions<RhythmGameDbContext> options ): base(options){ }
+
+        public DbSet<User> Users => Set<User>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // 같은 어셈블리(RhythmGame.Infrastructure)의 IEntityTypeConfiguration들을 자동 적용
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(RhythmGameDbContext).Assembly);
+        }
+    }
+}
