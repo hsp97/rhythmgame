@@ -1,7 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using RhythmGame.Application.Auth;
 using RhythmGame.Infrastructure.Persistence;
+using RhythmGame.Infrastructure.Security;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -18,6 +20,10 @@ namespace RhythmGame.Infrastructure
 
             // DB 연결
             services.AddDbContext<RhythmGameDbContext>(options => options.UseNpgsql(conn));
+
+            services.AddScoped<IUserRepository, UserRepository>();
+
+            services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
 
             return services;
         }
