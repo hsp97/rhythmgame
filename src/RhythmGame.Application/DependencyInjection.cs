@@ -13,6 +13,7 @@ namespace RhythmGame.Application
             // AddScoped Http 요청마다 (DB컨텍, 각 로직 별)
             // AddTransient 호출할때마다
             services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
+            services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
 
             return services;
         }

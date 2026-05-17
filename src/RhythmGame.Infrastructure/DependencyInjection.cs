@@ -24,6 +24,11 @@ namespace RhythmGame.Infrastructure
             services.AddScoped<IUserRepository, UserRepository>();
 
             services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+            services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
+            services.Configure<JwtOptions>(
+                configuration.GetSection(JwtOptions.SectionName)
+                );
 
             return services;
         }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RhythmGame.Application.Auth;
 using RhythmGame.Domain.Entities;
+using System.Runtime.CompilerServices;
 
 namespace RhythmGame.Infrastructure.Persistence
 {
@@ -26,5 +27,15 @@ namespace RhythmGame.Infrastructure.Persistence
             await _db.SaveChangesAsync(ct);
         }
 
+        public Task<User?> GetByUsernameAsync(string username, CancellationToken ct = default)
+        {
+
+            return _db.Users.FirstOrDefaultAsync(u=>u.Username == username, ct);
+        }
+
+        public Task SaveChangesAsync(CancellationToken ct)
+        {
+            return _db.SaveChangesAsync(ct);
+        }
     }
 }

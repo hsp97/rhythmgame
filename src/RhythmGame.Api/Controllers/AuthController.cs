@@ -9,10 +9,13 @@ namespace RhythmGame.Api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IRegisterUserUseCase _registerUserUseCase;
+        private readonly ILoginUserUseCase _loginUserUseCase;
+        
 
-        public AuthController(IRegisterUserUseCase registerUserUseCase)
+        public AuthController(IRegisterUserUseCase registerUserUseCase, ILoginUserUseCase loginUserUseCase)
         {
             _registerUserUseCase = registerUserUseCase;
+            _loginUserUseCase = loginUserUseCase;
         }
 
         [HttpPost("register")]
@@ -30,6 +33,24 @@ namespace RhythmGame.Api.Controllers
             catch (UsernameAlreadyTakenException ex)
             {
                 return Conflict(new { error = ex.Message });
+            }
+        }
+
+        [HttpPost("login")]
+        public async Task<ActionResult<LoginUserResponse>> Login(
+            [FromBody] LoginUserRequest request,
+            CancellationToken ct
+            )
+        {
+            try
+            {
+                var response = await _loginUserUseCase.ExecuteAsync(request, ct);
+
+                return Ok(response);
+            }
+            catch(InvalidCredentialsException ex)
+            {
+                return Unauthorized(new { error = ex.Message });
             }
         }
     }
