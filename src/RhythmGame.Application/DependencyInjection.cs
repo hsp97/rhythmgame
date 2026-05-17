@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
+using RhythmGame.Application.Users;
 
 namespace RhythmGame.Application
 {
@@ -14,6 +15,7 @@ namespace RhythmGame.Application
             // AddTransient 호출할때마다
             services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
             services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
+            services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
 
             return services;
         }

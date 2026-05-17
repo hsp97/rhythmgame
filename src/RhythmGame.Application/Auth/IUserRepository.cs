@@ -12,5 +12,7 @@ namespace RhythmGame.Application.Auth
         Task<User?> GetByUsernameAsync(string username, CancellationToken ct = default);
 
         Task SaveChangesAsync(CancellationToken ct);
+
+        Task<User?> GetByIdAsync(long id, CancellationToken ct = default);
     }
 }

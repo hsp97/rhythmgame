@@ -37,5 +37,10 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return _db.SaveChangesAsync(ct);
         }
+
+        public Task<User?> GetByIdAsync(long id, CancellationToken ct = default)
+        {
+            return _db.Users.FirstOrDefaultAsync(u => u.Id == id, ct);
+        }
     }
 }

@@ -32,7 +32,7 @@
             // update 하는 경우는 조회 안한 데이터를 업데이트 할때만
             user.MarkLogin();
             await _userRepository.SaveChangesAsync(ct);
-            
+
             var (token, expiresAt) = _jwtTokenGenerator.Generate(user);
 
             return new LoginUserResponse(
