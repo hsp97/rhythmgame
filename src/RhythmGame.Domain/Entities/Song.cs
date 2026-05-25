@@ -4,6 +4,15 @@ using System.Text;
 
 namespace RhythmGame.Domain.Entities
 {
+
+    // 곡 등급
+    public enum SongRarity
+    {
+        R = 1,
+        SR = 2,
+        SSR = 3
+    }
+
     public class Song
     {
         public int Id { get; private set; }
@@ -26,8 +35,11 @@ namespace RhythmGame.Domain.Entities
         // 무료곡 여부
         public bool IsFree { get; private set; }
 
-        // 곡 가격
-        public int Price { get; private set; }
+        // 가챠 등급
+        public SongRarity Rarity { get; private set; }
+
+        // 실제 플레이 가능한 악보가 있는지
+        public bool IsPlayable{ get; private set; }
 
         private Song() { }
 
@@ -38,17 +50,12 @@ namespace RhythmGame.Domain.Entities
             int noteCount,
             string chartHash,
             bool isFree,
-            int price
+            SongRarity rarity,
+            bool isPlayable
             )
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException("Title is required.", nameof(title));
-            if (price < 0)
-                throw new ArgumentException("Price cannot be negative.", nameof(price));
-            // 무료 곡인데 가격이 붙어있으면 모순 — 도메인 규칙으로 방어
-            if (isFree && price > 0)
-                throw new ArgumentException("Free song cannot have a price.", nameof(price));
-
 
             return new Song
             {
@@ -58,7 +65,8 @@ namespace RhythmGame.Domain.Entities
                 NoteCount = noteCount,
                 ChartHash = chartHash,
                 IsFree = isFree,
-                Price = price
+                Rarity = rarity,
+                IsPlayable = isPlayable
             };
         }
 

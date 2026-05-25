@@ -16,7 +16,8 @@ namespace RhythmGame.Infrastructure.Persistence
         public DbSet<Song> Songs => Set<Song>();
         public DbSet<Wallet> Wallets => Set<Wallet>();
         public DbSet<Inventory> Inventory => Set<Inventory>();
-        public DbSet<Purchase> Purchase => Set<Purchase>();
+        public DbSet<GachaPull> GachaPulls => Set<GachaPull>();
+        public DbSet<PityCounter> PityCounters => Set<PityCounter>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

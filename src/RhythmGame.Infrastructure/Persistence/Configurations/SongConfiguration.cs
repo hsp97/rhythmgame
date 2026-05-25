@@ -29,7 +29,10 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             builder.Property(s => s.IsFree).HasColumnName("is_free").HasDefaultValue(false);
 
-            builder.Property(s => s.Price).HasColumnName("price").HasDefaultValue(0);
+            builder.Property(s => s.Rarity).HasColumnName("rarity").HasConversion<int>();  // enum을 int로 저장 (R=1, SR=2, SSR=3)
+
+            builder.Property(s => s.IsPlayable).HasColumnName("is_playable").HasDefaultValue(false);
+
 
         }
     }
