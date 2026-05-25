@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
 using RhythmGame.Application.Common;
+using RhythmGame.Application.Songs;
 using RhythmGame.Infrastructure.Persistence;
 using RhythmGame.Infrastructure.Security;
 using System;
@@ -29,6 +30,8 @@ namespace RhythmGame.Infrastructure
 
             services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
+            services.AddScoped<ISongRepository, SongRepository>();
 
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)

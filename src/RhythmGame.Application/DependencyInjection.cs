@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
+using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 
 namespace RhythmGame.Application
@@ -16,6 +17,7 @@ namespace RhythmGame.Application
             services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
             services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
             services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
+            services.AddScoped<IGetSongsUseCase, GetSongsUseCase>();
 
             return services;
         }

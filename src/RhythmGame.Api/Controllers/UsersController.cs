@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RhythmGame.Application.Common;
+using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 
 namespace RhythmGame.Api.Controllers
@@ -17,6 +18,8 @@ namespace RhythmGame.Api.Controllers
         {
             _getUserProfileUseCase = getUserProfileUseCase;
             _currentUser = currentUser;
+
+
         }
 
         // 로그인한 사용자 조회
@@ -57,6 +60,20 @@ namespace RhythmGame.Api.Controllers
             {
                 return NotFound();
             }
+        }
+
+
+        [HttpGet("me/wallet")]
+        [Authorize]
+        public async Task<ActionResult<IReadOnlyList<SongDto>>> GetMeWallet(CancellationToken ct = default)
+        {
+
+        }
+
+        [HttpGet("me/inventory")]
+        [Authorize]
+        public async Task<ActionResult<IReadOnlyList<SongDto>>> GetMeInventory(CancellationToken ct = default)
+        {
 
         }
 

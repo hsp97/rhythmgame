@@ -21,8 +21,8 @@ namespace RhythmGame.Domain.Entities
         private Wallet() { }
 
         // 지갑 생성
-        public static Wallet Create(long userId) {
-
+        public static Wallet Create(long userId) 
+        {
             return new Wallet
             {
                 UserId = userId,
