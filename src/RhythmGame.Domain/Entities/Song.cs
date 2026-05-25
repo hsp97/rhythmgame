@@ -70,5 +70,31 @@ namespace RhythmGame.Domain.Entities
             };
         }
 
+        public static Song Seed(
+            int id,
+            string title,
+            decimal bpm,
+            int durationMs,
+            int noteCount,
+            string chartHash,
+            bool isFree,
+            SongRarity rarity,
+            bool isPlayable
+            )
+        {
+            return new Song
+            {
+                Id = id,            // 시드는 Id 명시
+                Title = title,
+                Bpm = bpm,
+                DurationMs = durationMs,
+                NoteCount = noteCount,
+                ChartHash = chartHash,
+                IsFree = isFree,
+                Rarity = rarity,
+                IsPlayable = isPlayable
+            };
+        }
+
     }
 }
