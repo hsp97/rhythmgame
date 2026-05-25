@@ -1,16 +1,20 @@
-﻿namespace RhythmGame.Application.Auth
+﻿using RhythmGame.Application.Common;
+
+namespace RhythmGame.Application.Auth
 {
     public class LoginUserUseCase : ILoginUserUseCase
     {
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public LoginUserUseCase(IUserRepository userRepository, IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator)
+        public LoginUserUseCase(IUserRepository userRepository, IPasswordHasher passwordHasher, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork unitOfWork)
         {
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
             _jwtTokenGenerator= jwtTokenGenerator;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<LoginUserResponse> ExecuteAsync(LoginUserRequest request, CancellationToken ct = default)
@@ -31,7 +35,7 @@
             // ef core 자동 추적 때문에
             // update 하는 경우는 조회 안한 데이터를 업데이트 할때만
             user.MarkLogin();
-            await _userRepository.SaveChangesAsync(ct);
+            await _unitOfWork.SaveChangesAsync(ct);
 
             var (token, expiresAt) = _jwtTokenGenerator.Generate(user);
 

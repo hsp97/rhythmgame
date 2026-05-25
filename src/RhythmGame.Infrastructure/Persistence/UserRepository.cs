@@ -19,28 +19,31 @@ namespace RhythmGame.Infrastructure.Persistence
             return _db.Users.AnyAsync(u => u.Username == username, ct);
         }
 
-        public async Task AddAsync(User user, CancellationToken ct)
-        {
-            _db.Users.Add(user);
-
-            // Add, Update, Remove 후 SaveChangesAsync로 실제 db 반영
-            await _db.SaveChangesAsync(ct);
-        }
-
         public Task<User?> GetByUsernameAsync(string username, CancellationToken ct = default)
         {
 
-            return _db.Users.FirstOrDefaultAsync(u=>u.Username == username, ct);
-        }
-
-        public Task SaveChangesAsync(CancellationToken ct)
-        {
-            return _db.SaveChangesAsync(ct);
+            return _db.Users.FirstOrDefaultAsync(u => u.Username == username, ct);
         }
 
         public Task<User?> GetByIdAsync(long id, CancellationToken ct = default)
         {
             return _db.Users.FirstOrDefaultAsync(u => u.Id == id, ct);
         }
+
+        public void Add(User user)
+        {
+            _db.Users.Add(user);
+        }
+
+        public void AddWallet(Wallet wallet)
+        {
+            _db.Wallets.Add(wallet);
+        }
+
+        public void AddPityCounter(PityCounter pityCounter)
+        {
+            _db.PityCounters.Add(pityCounter);
+        }
+
     }
 }

@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
+using RhythmGame.Application.Common;
 using RhythmGame.Infrastructure.Persistence;
 using RhythmGame.Infrastructure.Security;
 using System;
@@ -22,6 +23,9 @@ namespace RhythmGame.Infrastructure
             services.AddDbContext<RhythmGameDbContext>(options => options.UseNpgsql(conn));
 
             services.AddScoped<IUserRepository, UserRepository>();
+
+            // Unit of Work
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
