@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Entities;
 
@@ -14,14 +13,14 @@ namespace RhythmGame.Infrastructure.Persistence
             _db = db;
         }
 
-        public async Task<IReadOnlyList<Song>> GetWalletsAsync(CancellationToken ct = default)
+        public async Task<Wallet?> GetByUserIdAsync(long userId, CancellationToken ct = default)
         {
-            return await _db.Songs.OrderBy(s => s.Id).ToListAsync(ct);
+            return await _db.Wallets.FirstOrDefaultAsync(w => w.UserId == userId, ct);
         }
 
-        public Task<IReadOnlyList<Wallet>> GetWalletsAsync(CancellationToken ct = default)
+        public async Task<PityCounter?> GetPityByUserIdAsync(long userId, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            return await _db.PityCounters.FirstOrDefaultAsync(p => p.UserId == userId, ct);
         }
     }
 }

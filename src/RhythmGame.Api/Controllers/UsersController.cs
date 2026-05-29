@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RhythmGame.Application.Common;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
+using RhythmGame.Application.Wallets;
 
 namespace RhythmGame.Api.Controllers
 {
@@ -14,11 +15,17 @@ namespace RhythmGame.Api.Controllers
         private readonly IGetUserProfileUseCase _getUserProfileUseCase;
         private readonly ICurrentUserService _currentUser;
 
-        public UsersController(IGetUserProfileUseCase getUserProfileUseCase, ICurrentUserService currentUser)
+        private readonly IGetWalletsUseCase _getWalletsUseCase;
+
+        public UsersController(
+            IGetUserProfileUseCase getUserProfileUseCase, 
+            ICurrentUserService currentUser,
+            IGetWalletsUseCase getWalletsUseCase
+            )
         {
             _getUserProfileUseCase = getUserProfileUseCase;
             _currentUser = currentUser;
-
+            _getWalletsUseCase = getWalletsUseCase;
 
         }
 
@@ -61,21 +68,5 @@ namespace RhythmGame.Api.Controllers
                 return NotFound();
             }
         }
-
-
-        [HttpGet("me/wallet")]
-        [Authorize]
-        public async Task<ActionResult<IReadOnlyList<SongDto>>> GetMeWallet(CancellationToken ct = default)
-        {
-
-        }
-
-        [HttpGet("me/inventory")]
-        [Authorize]
-        public async Task<ActionResult<IReadOnlyList<SongDto>>> GetMeInventory(CancellationToken ct = default)
-        {
-
-        }
-
     }
 }
