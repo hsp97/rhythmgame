@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
 using RhythmGame.Application.Common;
+using RhythmGame.Application.Inventory;
 using RhythmGame.Application.Songs;
 using RhythmGame.Infrastructure.Persistence;
 using RhythmGame.Infrastructure.Security;
@@ -32,6 +33,7 @@ namespace RhythmGame.Infrastructure
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
 
             services.AddScoped<ISongRepository, SongRepository>();
+            services.AddScoped<IInventoryRepository, InventoryRepository>();
 
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)
