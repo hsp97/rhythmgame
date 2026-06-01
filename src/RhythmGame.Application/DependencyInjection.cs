@@ -3,6 +3,7 @@ using RhythmGame.Application.Auth;
 using RhythmGame.Application.Inventory;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
+using RhythmGame.Application.Wallets;
 
 namespace RhythmGame.Application
 {
@@ -19,6 +20,7 @@ namespace RhythmGame.Application
             services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
             services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
             services.AddScoped<IGetSongsUseCase, GetSongsUseCase>();
+            services.AddScoped<IGetWalletsUseCase, GetWalletUseCase>();
             services.AddScoped<IGetInventoryUseCase, GetInventoryUseCase>();
 
             return services;

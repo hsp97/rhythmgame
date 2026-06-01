@@ -5,6 +5,7 @@ using RhythmGame.Application.Auth;
 using RhythmGame.Application.Common;
 using RhythmGame.Application.Inventory;
 using RhythmGame.Application.Songs;
+using RhythmGame.Application.Wallets;
 using RhythmGame.Infrastructure.Persistence;
 using RhythmGame.Infrastructure.Security;
 using System;
@@ -33,6 +34,7 @@ namespace RhythmGame.Infrastructure
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
 
             services.AddScoped<ISongRepository, SongRepository>();
+            services.AddScoped<IWalletRepository, WalletRepository>();
             services.AddScoped<IInventoryRepository, InventoryRepository>();
 
             services.Configure<JwtOptions>(
