@@ -1,6 +1,6 @@
 using RhythmGame.Domain.Entities;
 
-namespace RhythmGame.Application.Inventory
+namespace RhythmGame.Application.Inventorys
 {
     public record InventoryItemDto(
         int SongId,

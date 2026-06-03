@@ -1,4 +1,4 @@
-namespace RhythmGame.Application.Inventory
+namespace RhythmGame.Application.Inventorys
 {
     public interface IGetInventoryUseCase
     {

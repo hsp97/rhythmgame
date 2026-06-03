@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using RhythmGame.Application.Inventory;
+using RhythmGame.Application.Inventorys;
 
 namespace RhythmGame.Infrastructure.Persistence
 {

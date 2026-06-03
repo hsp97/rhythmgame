@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RhythmGame.Application.Common;
-using RhythmGame.Application.Inventory;
+using RhythmGame.Application.Inventorys;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 using RhythmGame.Application.Wallets;

@@ -1,7 +1,7 @@
 using RhythmGame.Application.Auth;
 using RhythmGame.Domain.Entities;
 
-namespace RhythmGame.Application.Inventory
+namespace RhythmGame.Application.Inventorys
 {
     public class GetInventoryUseCase : IGetInventoryUseCase
     {

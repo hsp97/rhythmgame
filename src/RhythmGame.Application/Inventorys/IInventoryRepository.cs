@@ -1,6 +1,6 @@
-using RhythmGame.Application.Inventory;
+using RhythmGame.Application.Inventorys;
 
-namespace RhythmGame.Application.Inventory;
+namespace RhythmGame.Application.Inventorys;
 
 public interface IInventoryRepository
 {
