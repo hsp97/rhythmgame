@@ -36,6 +36,7 @@ namespace RhythmGame.Infrastructure
             services.AddScoped<ISongRepository, SongRepository>();
             services.AddScoped<IWalletRepository, WalletRepository>();
             services.AddScoped<IInventoryRepository, InventoryRepository>();
+            services.AddScoped<IGachaRepository, GachaRepository>();
 
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)

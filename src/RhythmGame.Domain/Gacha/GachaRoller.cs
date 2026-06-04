@@ -32,5 +32,17 @@ namespace RhythmGame.Domain.Gacha
             return SongRarity.R;
         }
 
+        public int PickSongId(IReadOnlyList<int> songIds)
+        { 
+            if(songIds.Count == 0)
+            {
+                throw new InvalidOperationException("해당 등급에 더 이상 유효곡 없음");
+            }
+
+            return songIds[_random.Next(songIds.Count)];
+        }
+
+
+
     }
 }

@@ -23,7 +23,7 @@ namespace RhythmGame.Infrastructure.Persistence
             _db.Inventory.Add(inventory);
         }
 
-        public async Task<GachaPull> GetByIdempotencyKeyAsync(long userId, string key, CancellationToken ct = default)
+        public async Task<GachaPull?> GetByIdempotencyKeyAsync(long userId, string key, CancellationToken ct = default)
         {
             return await _db.GachaPulls.FirstOrDefaultAsync(g => g.UserId == userId && g.IdempotencyKey == key, ct);
         }
@@ -40,5 +40,11 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return await _db.Inventory.AnyAsync(i => i.UserId == userId && i.SongId == songId, ct);
         }
+        
+        public Task<SongRarity> GetRarityBySongIdAsync(int songId, CancellationToken ct = default)
+        {
+            return _db.Songs.Where(s => s.Id == songId).Select(s => s.Rarity).FirstAsync(ct);
+        }
+            
     }
 }

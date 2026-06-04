@@ -38,6 +38,7 @@ namespace RhythmGame.Domain.Entities
         public void Accumulate()
         {
             Points++;
+            Version++;
             UpdatedAt = DateTime.UtcNow;
         }
 
@@ -51,6 +52,7 @@ namespace RhythmGame.Domain.Entities
                     $"Not enough pity points. Required: {RequiredPoints}, Current: {Points}.");
 
             Points -= RequiredPoints;
+            Version++;
             UpdatedAt = DateTime.UtcNow;
         }
     }

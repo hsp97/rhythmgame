@@ -24,7 +24,4 @@ namespace RhythmGame.Domain.Gacha
             { SongRarity.SSR, 300 }
             };
     }
-    
-    
-
 }

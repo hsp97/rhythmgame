@@ -23,6 +23,9 @@ namespace RhythmGame.Application
             services.AddScoped<IGetWalletsUseCase, GetWalletUseCase>();
             services.AddScoped<IGetInventoryUseCase, GetInventoryUseCase>();
 
+            services.AddScoped<GetGachaUseCase>();
+            services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
+
             return services;
         }
     }

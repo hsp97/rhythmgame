@@ -40,6 +40,7 @@ namespace RhythmGame.Domain.Entities
             }
 
             Balance += amount;
+            Version++;
             UpdatedAt = DateTime.UtcNow;
         }
 
@@ -51,6 +52,7 @@ namespace RhythmGame.Domain.Entities
                 throw new InvalidOperationException("Insufficient balance.");
 
             Balance -= amount;
+            Version++;
             UpdatedAt = DateTime.UtcNow;
         }
 
