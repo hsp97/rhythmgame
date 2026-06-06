@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using RhythmGame.Application.Common;
 using System;
 using System.Collections.Generic;
@@ -23,7 +24,15 @@ namespace RhythmGame.Infrastructure.Persistence
 
         public async Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
-            return await _db.SaveChangesAsync(ct);
+            try
+            {
+                return await _db.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                // 동시 가챠 등으로 version 토큰이 어긋나면 여기로. Application이 아는 예외로 변환.
+                throw new ConcurrencyConflictException("동시 이벤트 발생 ", ex);
+            }
         }
     }
 

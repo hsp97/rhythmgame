@@ -28,12 +28,15 @@ namespace RhythmGame.Application.Gacha
             if(existing is not null)
             {
                 var rarity = await _gachaRepository.GetRarityBySongIdAsync(existing.SongId, ct);
-                var w = await _walletRepository.GetByUserIdAsync(userId, ct);
-                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct);
+                var w = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("Wallet not found.");
+                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("Pity counter not found.");
 
-                return new GachaDto(
-                    existing.SongId, rarity, existing.WasDuplicate,
-                    existing.RefundedCoin, w!.Balance, p!.Points);
+                return new GachaDto(existing.SongId,
+                                    rarity,
+                                    existing.WasDuplicate,
+                                    existing.RefundedCoin,
+                                    w!.Balance,
+                                    p!.Points);
             }
 
             // 지갑 로드, 잔액 사전 체크 
