@@ -1,3 +1,8 @@
+using RhythmGame.Application.Common;
+using RhythmGame.Application.Wallets;
+using RhythmGame.Domain.Entities;
+using RhythmGame.Domain.Gacha;
+
 namespace RhythmGame.Application.Gacha
 {
     public class GetGachaUseCase
@@ -22,16 +27,13 @@ namespace RhythmGame.Application.Gacha
             // (멱등성)기존에 뽑은거 있으면 그거 리턴
             if(existing is not null)
             {
-                var prevRarity = await _gachaRepository.GetRarityBySongIdAsync(existing.SongId, ct);
-                var w = await _walletRepository.GetByUserIdAsync(userId, ct)
-                    ?? throw new InvalidOperationException("지갑없음");
-
-                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct)
-                    ?? throw new InvalidOperationException("천장없음");
+                var rarity = await _gachaRepository.GetRarityBySongIdAsync(existing.SongId, ct);
+                var w = await _walletRepository.GetByUserIdAsync(userId, ct);
+                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct);
 
                 return new GachaDto(
-                  existing.SongId, prevRarity, existing.WasDuplicate, existing.RefundedCoin, w!.balance, p!.points
-                );
+                    existing.SongId, rarity, existing.WasDuplicate,
+                    existing.RefundedCoin, w!.Balance, p!.Points);
             }
 
             // 지갑 로드, 잔액 사전 체크 

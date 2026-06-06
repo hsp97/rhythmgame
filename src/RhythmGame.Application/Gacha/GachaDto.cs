@@ -1,3 +1,5 @@
+using RhythmGame.Domain.Entities;
+
 namespace RhythmGame.Application.Gacha
 {
     public record GachaDto(

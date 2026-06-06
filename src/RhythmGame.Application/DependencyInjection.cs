@@ -1,9 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
+using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 using RhythmGame.Application.Wallets;
+using RhythmGame.Domain.Gacha;
 
 namespace RhythmGame.Application
 {

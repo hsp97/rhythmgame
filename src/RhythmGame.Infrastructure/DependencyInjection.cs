@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RhythmGame.Application.Auth;
 using RhythmGame.Application.Common;
+using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
