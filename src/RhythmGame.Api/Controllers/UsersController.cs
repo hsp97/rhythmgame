@@ -12,21 +12,22 @@ namespace RhythmGame.Api.Controllers
     [Authorize]
     public class UsersController : ControllerBase
     {
-        private readonly IGetUserProfileUseCase _getUserProfileUseCase;
         private readonly ICurrentUserService _currentUser;
 
-        private readonly IGetWalletsUseCase _getWalletsUseCase;
+        // 과한 인터페이스 제거
+        // private readonly IGetUserProfileUseCase _getUserProfileUseCase;  
+        private readonly GetUserProfileUseCase _getUserProfileUseCase;
+        private readonly GetWalletsUseCase _getWalletsUseCase;
 
         public UsersController(
-            IGetUserProfileUseCase getUserProfileUseCase, 
             ICurrentUserService currentUser,
-            IGetWalletsUseCase getWalletsUseCase
+            GetWalletsUseCase getWalletsUseCase,
+            GetUserProfileUseCase getUserProfileUseCase
             )
         {
             _getUserProfileUseCase = getUserProfileUseCase;
             _currentUser = currentUser;
             _getWalletsUseCase = getWalletsUseCase;
-
         }
 
         // 로그인한 사용자 조회

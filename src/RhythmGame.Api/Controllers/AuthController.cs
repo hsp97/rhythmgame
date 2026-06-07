@@ -8,11 +8,14 @@ namespace RhythmGame.Api.Controllers
     [Route("auth")]
     public class AuthController : ControllerBase
     {
-        private readonly IRegisterUserUseCase _registerUserUseCase;
-        private readonly ILoginUserUseCase _loginUserUseCase;
-        
+        // 과한 인터페이스 제거
+        // private readonly IRegisterUserUseCase _registerUserUseCase;
+        // private readonly ILoginUserUseCase _loginUserUseCase;
 
-        public AuthController(IRegisterUserUseCase registerUserUseCase, ILoginUserUseCase loginUserUseCase)
+        private readonly RegisterUserUseCase _registerUserUseCase;
+        private readonly LoginUserUseCase _loginUserUseCase;
+
+        public AuthController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase)
         {
             _registerUserUseCase = registerUserUseCase;
             _loginUserUseCase = loginUserUseCase;

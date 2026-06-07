@@ -18,13 +18,21 @@ namespace RhythmGame.Application
             // AddSingleton 앱 시작시 1번, (캐시, 해시 등)
             // AddScoped Http 요청마다 (DB컨텍, 각 로직 별)
             // AddTransient 호출할때마다
-            services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
-            services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
-            services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
-            services.AddScoped<IGetSongsUseCase, GetSongsUseCase>();
-            services.AddScoped<IGetWalletsUseCase, GetWalletUseCase>();
-            services.AddScoped<IGetInventoryUseCase, GetInventoryUseCase>();
 
+            // 과한 인터페이스 제거
+            // services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
+            // services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
+            // services.AddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
+            // services.AddScoped<IGetSongsUseCase, GetSongsUseCase>();
+            // services.AddScoped<IGetWalletsUseCase, GetWalletsUseCase>();
+            // services.AddScoped<IGetInventoryUseCase, GetInventoryUseCase>();
+
+            services.AddScoped<RegisterUserUseCase>();
+            services.AddScoped<LoginUserUseCase>();
+            services.AddScoped<GetUserProfileUseCase>();
+            services.AddScoped<GetSongsUseCase>();
+            services.AddScoped<GetWalletsUseCase>();
+            services.AddScoped<GetInventoryUseCase>();
             services.AddScoped<GetGachaUseCase>();
             services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
 

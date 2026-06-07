@@ -3,11 +3,11 @@ using RhythmGame.Domain.Entities;
 
 namespace RhythmGame.Application.Wallets
 {
-    public class GetWalletUseCase : IGetWalletsUseCase
+    public class GetWalletsUseCase : IGetWalletsUseCase
     {
         private readonly IWalletRepository _walletRepository;
         private readonly IUserRepository _userRepository;
-        public GetWalletUseCase(IWalletRepository walletRepository, IUserRepository userRepository) {
+        public GetWalletsUseCase(IWalletRepository walletRepository, IUserRepository userRepository) {
             _walletRepository = walletRepository;
             _userRepository = userRepository;
         }

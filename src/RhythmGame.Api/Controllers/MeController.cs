@@ -17,14 +17,14 @@ namespace RhythmGame.Api.Controllers
     public class MeController : ControllerBase
     {
         private readonly ICurrentUserService _currentUser;
-        private readonly IGetWalletsUseCase _getWalletsUseCase;
-        private readonly IGetInventoryUseCase _getInventoryUseCase;
+        private readonly GetWalletsUseCase _getWalletsUseCase;      
+        private readonly GetInventoryUseCase _getInventoryUseCase;  
         private readonly GetGachaUseCase _getGachaUseCase;
 
         public MeController(
             ICurrentUserService currentUser,
-            IGetWalletsUseCase getWalletsUseCase,
-            IGetInventoryUseCase getInventoryUseCase,
+            GetWalletsUseCase getWalletsUseCase,
+            GetInventoryUseCase getInventoryUseCase,
             GetGachaUseCase getGachaUseCase
             )
         {

@@ -8,9 +8,10 @@ namespace RhythmGame.Api.Controllers
     [Route("songs")]
     public class SongsController : ControllerBase
     {
-        private readonly IGetSongsUseCase _getSongsUseCase;
+        // private readonly IGetSongsUseCase _getSongsUseCase;
+        private readonly GetSongsUseCase _getSongsUseCase;
 
-        public SongsController(IGetSongsUseCase getSongsUseCase)
+        public SongsController(GetSongsUseCase getSongsUseCase)
         {
             _getSongsUseCase = getSongsUseCase;
         }
