@@ -4,6 +4,6 @@
     (
       int Points,
       int RequiredPoints,   // 필요 포인트
-      bool CanExcahnge
+      bool CanExchange
     );
 }

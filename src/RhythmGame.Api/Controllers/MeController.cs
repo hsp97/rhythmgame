@@ -132,9 +132,7 @@ namespace RhythmGame.Api.Controllers
 
         // 천장 상태 조회(포인트, 교환가능 여부)
         [HttpGet("pity")]
-        public async Task<ActionResult<PityStatusDto>> PityStatus(
-            [FromBody] PityExchangeRequest body, CancellationToken ct
-            )
+        public async Task<ActionResult<PityStatusDto>> PityStatus(CancellationToken ct)
         {
             if (_currentUser.UserId is not long userId)
             {
@@ -143,7 +141,7 @@ namespace RhythmGame.Api.Controllers
 
             try
             {
-                var result = await _getPityStatusUseCase.ExecuteAsync(userId, body.SongId, ct);
+                var result = await _getPityStatusUseCase.ExecuteAsync(userId, ct);
 
                 return Ok(result);
             }

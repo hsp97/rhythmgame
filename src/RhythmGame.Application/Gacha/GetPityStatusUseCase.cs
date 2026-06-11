@@ -14,7 +14,7 @@ namespace RhythmGame.Application.Gacha
             _walletRepository = walletRepository;
         }
 
-        public async Task<PityStatusDto> ExecuteAsync(long userId, int songId, CancellationToken ct = default)
+        public async Task<PityStatusDto> ExecuteAsync(long userId, CancellationToken ct = default)
         {
             var pity = await _walletRepository.GetPityByUserIdAsync(userId, ct) ?? throw new InvalidOperationException($"유저를 찾을수 없음 : {userId}.");
             
