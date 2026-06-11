@@ -21,5 +21,9 @@ namespace RhythmGame.Application.Gacha
 
         //곡 ID로 등급 조회
         Task<SongRarity> GetRarityBySongIdAsync(int songId, CancellationToken ct = default);
+
+        // 가챠 이력 (최근순, 곡 정보 조인)
+        Task<IReadOnlyList<GachaHistoryItemDto>> GetHistoryAsync(long userId, CancellationToken ct = default);
+
     }
 }

@@ -45,6 +45,23 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return _db.Songs.Where(s => s.Id == songId).Select(s => s.Rarity).FirstAsync(ct);
         }
-            
+
+        public async Task<IReadOnlyList<GachaHistoryItemDto>> GetHistoryAsync(long userId, CancellationToken ct = default)
+        {
+            return await (
+                from pull in _db.GachaPulls
+                join song in _db.Songs on pull.SongId equals song.Id
+                where pull.UserId == userId
+                orderby pull.CreatedAt descending
+                select new GachaHistoryItemDto(
+                    song.Id,
+                    song.Title,
+                    song.Rarity,
+                    pull.WasDuplicate,
+                    pull.RefundedCoin,
+                    pull.CreatedAt
+                    )
+                ).Take(20).ToListAsync(ct));
+        }
     }
 }

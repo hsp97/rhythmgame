@@ -22,6 +22,7 @@ namespace RhythmGame.Api.Controllers
         private readonly PullGachaUseCase _getGachaUseCase;
         private readonly ExchangePityUseCase _exchangePityUseCase;
         private readonly GetPityStatusUseCase _getPityStatusUseCase;
+        private readonly GetGachaHistoryUseCase _getGachaHistoryUseCase;
 
         public MeController(
             ICurrentUserService currentUser,
@@ -29,7 +30,8 @@ namespace RhythmGame.Api.Controllers
             GetInventoryUseCase getInventoryUseCase,
             PullGachaUseCase getGachaUseCase,
             ExchangePityUseCase exchangePityUseCase,
-            GetPityStatusUseCase getPityStatusUseCase
+            GetPityStatusUseCase getPityStatusUseCase,
+            GetGachaHistoryUseCase getGachaHistoryUseCase
             )
         {
             _currentUser = currentUser;
@@ -38,6 +40,7 @@ namespace RhythmGame.Api.Controllers
             _getGachaUseCase = getGachaUseCase;
             _exchangePityUseCase = exchangePityUseCase;
             _getPityStatusUseCase = getPityStatusUseCase;
+            _getGachaHistoryUseCase = getGachaHistoryUseCase;
         }
 
         [HttpGet("wallet")]
@@ -139,17 +142,23 @@ namespace RhythmGame.Api.Controllers
                 return Unauthorized();
             }
 
-            try
-            {
-                var result = await _getPityStatusUseCase.ExecuteAsync(userId, ct);
+            var result = await _getPityStatusUseCase.ExecuteAsync(userId, ct);
 
-                return Ok(result);
-            }
-            catch (SongNotFoundException)
+            return Ok(result);
+        }
+
+        // 가챠 이력 조회 최근 20개
+        [HttpGet("gacha/history")]
+        public async Task<ActionResult<IReadOnlyList<GachaHistoryItemDto>>> GachaHistory(CancellationToken ct = default)
+        {
+            if(_currentUser.UserId is not long userId)
             {
-                return NotFound();                                        // 404
+                return Unauthorized();
             }
 
+            var history = await _getGachaHistoryUseCase.ExecuteAsync(userId, ct);
+
+            return Ok(history);
         }
     }
 }
