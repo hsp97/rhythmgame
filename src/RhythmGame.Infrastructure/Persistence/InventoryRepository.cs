@@ -12,7 +12,7 @@ namespace RhythmGame.Infrastructure.Persistence
             _db = db;
         }
         
-        async Task<IReadOnlyList<InventoryItemDto>> IInventoryRepository.GetByUserIdAsync(long userId, CancellationToken ct = default)
+        async Task<IReadOnlyList<InventoryItemDto>> IInventoryRepository.GetByUserIdAsync(long userId, CancellationToken ct)
         {
             return await (
                 from inv in _db.Inventory

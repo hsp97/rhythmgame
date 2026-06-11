@@ -61,7 +61,7 @@ namespace RhythmGame.Infrastructure.Persistence
                     pull.RefundedCoin,
                     pull.CreatedAt
                     )
-                ).Take(20).ToListAsync(ct));
+                ).Take(20).ToListAsync(ct);
         }
     }
 }
