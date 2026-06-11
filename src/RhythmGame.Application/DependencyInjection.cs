@@ -33,7 +33,8 @@ namespace RhythmGame.Application
             services.AddScoped<GetSongsUseCase>();
             services.AddScoped<GetWalletsUseCase>();
             services.AddScoped<GetInventoryUseCase>();
-            services.AddScoped<GetGachaUseCase>();
+            services.AddScoped<PullGachaUseCase>();
+            services.AddScoped<ExchangePityUseCase>();
             services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
 
             return services;

@@ -19,19 +19,25 @@ namespace RhythmGame.Api.Controllers
         private readonly ICurrentUserService _currentUser;
         private readonly GetWalletsUseCase _getWalletsUseCase;      
         private readonly GetInventoryUseCase _getInventoryUseCase;  
-        private readonly GetGachaUseCase _getGachaUseCase;
+        private readonly PullGachaUseCase _getGachaUseCase;
+        private readonly ExchangePityUseCase _exchangePityUseCase;
+        private readonly GetPityStatusUseCase _getPityStatusUseCase;
 
         public MeController(
             ICurrentUserService currentUser,
             GetWalletsUseCase getWalletsUseCase,
             GetInventoryUseCase getInventoryUseCase,
-            GetGachaUseCase getGachaUseCase
+            PullGachaUseCase getGachaUseCase,
+            ExchangePityUseCase exchangePityUseCase,
+            GetPityStatusUseCase getPityStatusUseCase
             )
         {
             _currentUser = currentUser;
             _getWalletsUseCase = getWalletsUseCase;
             _getInventoryUseCase = getInventoryUseCase;
             _getGachaUseCase = getGachaUseCase;
+            _exchangePityUseCase = exchangePityUseCase;
+            _getPityStatusUseCase = getPityStatusUseCase;
         }
 
         [HttpGet("wallet")]
@@ -88,8 +94,64 @@ namespace RhythmGame.Api.Controllers
             {
                 return Conflict(); // 409 — 동시 가챠 충돌, 클라가 재시도
             }
+        }
+
+        public record PityExchangeRequest(int SongId);  // 천장 조회 request
+
+        // 천장 교환
+        [HttpPost("pity/exchange")]
+        public async Task<ActionResult<ExchangePityDto>> ExchangePity(
+            [FromBody] PityExchangeRequest body, CancellationToken ct
+            )
+        {
+            if (_currentUser.UserId is not long userId) 
+            {
+                return Unauthorized();
+            }
+
+            try
+            {
+                var result = await _exchangePityUseCase.ExecuteAsync(userId, body.SongId, ct);
+
+                return Ok(result);
+            }
+            catch (InsufficientCoinException ex)
+            {
+                return StatusCode(409, new { ex.Required, ex.Current }); // 천장 미달 → 409 (아래 참고)
+            }
+            catch (SongNotFoundException)
+            {
+                return NotFound();                                        // 404
+            }
+            catch (AlreadyOwnedException ex)
+            {
+                return Conflict(new { ex.SongId });                       // 409
+            }
 
         }
 
+        // 천장 상태 조회(포인트, 교환가능 여부)
+        [HttpGet("pity")]
+        public async Task<ActionResult<PityStatusDto>> PityStatus(
+            [FromBody] PityExchangeRequest body, CancellationToken ct
+            )
+        {
+            if (_currentUser.UserId is not long userId)
+            {
+                return Unauthorized();
+            }
+
+            try
+            {
+                var result = await _getPityStatusUseCase.ExecuteAsync(userId, body.SongId, ct);
+
+                return Ok(result);
+            }
+            catch (SongNotFoundException)
+            {
+                return NotFound();                                        // 404
+            }
+
+        }
     }
 }

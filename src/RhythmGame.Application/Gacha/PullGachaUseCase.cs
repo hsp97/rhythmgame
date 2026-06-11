@@ -5,14 +5,14 @@ using RhythmGame.Domain.Gacha;
 
 namespace RhythmGame.Application.Gacha
 {
-    public class GetGachaUseCase
+    public class PullGachaUseCase
     {
         private IGachaRepository _gachaRepository;
         private IWalletRepository _walletRepository;
         private GachaRoller _roller;
         private readonly IUnitOfWork _uow;
 
-        public GetGachaUseCase(IGachaRepository gachaRepository, IWalletRepository walletRepository, GachaRoller roller, IUnitOfWork uow)
+        public PullGachaUseCase(IGachaRepository gachaRepository, IWalletRepository walletRepository, GachaRoller roller, IUnitOfWork uow)
         {
             _gachaRepository = gachaRepository;
             _walletRepository = walletRepository;

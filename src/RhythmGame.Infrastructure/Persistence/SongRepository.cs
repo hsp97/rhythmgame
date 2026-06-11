@@ -22,5 +22,11 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return await _db.Songs.OrderBy(s => s.Id).ToListAsync(ct);
         }
+
+        public async Task<bool> ExistsAsync(int songId, CancellationToken ct = default)
+        {
+            return await _db.Songs.AnyAsync(s => s.Id == songId, ct);
+        }
+
     }
 }
