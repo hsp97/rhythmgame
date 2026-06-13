@@ -20,6 +20,11 @@ namespace RhythmGame.Infrastructure.Persistence
         public DbSet<GachaPull> GachaPulls => Set<GachaPull>();
         public DbSet<PityCounter> PityCounters => Set<PityCounter>();
 
+        public DbSet<CoinGrant> CoinGrants => Set<CoinGrant>();
+        public DbSet<PlaySession> PlaySessions => Set<PlaySession>();
+        public DbSet<Score> Scores => Set<Score>();
+        public DbSet<SuspiciousLog> SuspiciousLogs => Set<SuspiciousLog>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
