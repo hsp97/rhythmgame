@@ -120,7 +120,7 @@ namespace RhythmGame.Api.Controllers
             }
             catch (InsufficientCoinException ex)
             {
-                return StatusCode(409, new { ex.Required, ex.Current }); // 천장 미달 → 409 (아래 참고)
+                return StatusCode(409, new { ex.Required, ex.Current }); // 천장 미달
             }
             catch (SongNotFoundException)
             {

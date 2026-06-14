@@ -22,6 +22,45 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.CoinGrant", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer")
+                        .HasColumnName("amount");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("reason");
+
+                    b.Property<long?>("ReferenceId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reference_id");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("idx_coin_grant_user");
+
+                    b.ToTable("coin_grants", (string)null);
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.GachaPull", b =>
                 {
                     b.Property<long>("Id")
@@ -121,6 +160,51 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.PlaySession", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<bool>("RewardClaimed")
+                        .HasColumnType("boolean")
+                        .HasColumnName("reward_claimed");
+
+                    b.Property<Guid>("SessionToken")
+                        .HasColumnType("uuid")
+                        .HasColumnName("session_token");
+
+                    b.Property<int>("SongId")
+                        .HasColumnType("integer")
+                        .HasColumnName("song_id");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("started_at");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessionToken")
+                        .IsUnique();
+
+                    b.HasIndex("SongId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("play_sessions", (string)null);
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.Purchase", b =>
                 {
                     b.Property<long>("Id")
@@ -162,6 +246,62 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("purchase", (string)null);
+                });
+
+            modelBuilder.Entity("RhythmGame.Domain.Entities.Score", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("Good")
+                        .HasColumnType("integer")
+                        .HasColumnName("good");
+
+                    b.Property<int>("Great")
+                        .HasColumnType("integer")
+                        .HasColumnName("great");
+
+                    b.Property<int>("MaxCombo")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_combo");
+
+                    b.Property<int>("Miss")
+                        .HasColumnType("integer")
+                        .HasColumnName("miss");
+
+                    b.Property<int>("Perfect")
+                        .HasColumnType("integer")
+                        .HasColumnName("perfect");
+
+                    b.Property<int>("ScoreValue")
+                        .HasColumnType("integer")
+                        .HasColumnName("score_value");
+
+                    b.Property<int>("SongId")
+                        .HasColumnType("integer")
+                        .HasColumnName("song_id");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("SongId", "ScoreValue")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("idx_song_score");
+
+                    b.ToTable("scores", (string)null);
                 });
 
             modelBuilder.Entity("RhythmGame.Domain.Entities.Song", b =>
@@ -401,6 +541,41 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.SuspiciousLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Detail")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("detail");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("reason");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("suspicious_logs", (string)null);
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.User", b =>
                 {
                     b.Property<long>("Id")
@@ -467,6 +642,15 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.CoinGrant", b =>
+                {
+                    b.HasOne("RhythmGame.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.GachaPull", b =>
                 {
                     b.HasOne("RhythmGame.Domain.Entities.Song", null)
@@ -506,6 +690,21 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.PlaySession", b =>
+                {
+                    b.HasOne("RhythmGame.Domain.Entities.Song", null)
+                        .WithMany()
+                        .HasForeignKey("SongId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RhythmGame.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.Purchase", b =>
                 {
                     b.HasOne("RhythmGame.Domain.Entities.Song", null)
@@ -514,6 +713,30 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("RhythmGame.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RhythmGame.Domain.Entities.Score", b =>
+                {
+                    b.HasOne("RhythmGame.Domain.Entities.Song", null)
+                        .WithMany()
+                        .HasForeignKey("SongId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RhythmGame.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RhythmGame.Domain.Entities.SuspiciousLog", b =>
+                {
                     b.HasOne("RhythmGame.Domain.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")

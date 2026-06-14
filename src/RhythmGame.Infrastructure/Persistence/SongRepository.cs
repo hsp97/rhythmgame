@@ -28,5 +28,9 @@ namespace RhythmGame.Infrastructure.Persistence
             return await _db.Songs.AnyAsync(s => s.Id == songId, ct);
         }
 
+        public async Task<Song?> GetByIdAsync(int songId, CancellationToken ct = default)
+        {
+            return await _db.Songs.FirstOrDefaultAsync(s => s.Id == songId, ct);
+        }
     }
 }

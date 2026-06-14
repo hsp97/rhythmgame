@@ -5,6 +5,7 @@ using RhythmGame.Application.Auth;
 using RhythmGame.Application.Common;
 using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
+using RhythmGame.Application.Play;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Infrastructure.Persistence;
@@ -39,6 +40,8 @@ namespace RhythmGame.Infrastructure
             services.AddScoped<IInventoryRepository, InventoryRepository>();
             services.AddScoped<IGachaRepository, GachaRepository>();
 
+            services.AddScoped<IPlayRepository, PlayRepository>();
+            
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)
                 );
