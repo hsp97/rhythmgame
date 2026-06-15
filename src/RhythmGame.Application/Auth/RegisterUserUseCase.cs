@@ -54,7 +54,7 @@ namespace RhythmGame.Application.Auth
                 );
 
             }
-            catch (Exception ex) 
+            catch (Exception) 
             {
                 await transaction.RollbackAsync(ct);
                 throw;

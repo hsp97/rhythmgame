@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using RhythmGame.Application.Common;
 using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
+using RhythmGame.Application.Play;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 using RhythmGame.Application.Wallets;
@@ -17,12 +18,13 @@ namespace RhythmGame.Api.Controllers
     public class MeController : ControllerBase
     {
         private readonly ICurrentUserService _currentUser;
-        private readonly GetWalletsUseCase _getWalletsUseCase;      
-        private readonly GetInventoryUseCase _getInventoryUseCase;  
+        private readonly GetWalletsUseCase _getWalletsUseCase;
+        private readonly GetInventoryUseCase _getInventoryUseCase;
         private readonly PullGachaUseCase _getGachaUseCase;
         private readonly ExchangePityUseCase _exchangePityUseCase;
         private readonly GetPityStatusUseCase _getPityStatusUseCase;
         private readonly GetGachaHistoryUseCase _getGachaHistoryUseCase;
+        private readonly StartPlaySessionUseCase _startPlaySessionUseCase;
 
         public MeController(
             ICurrentUserService currentUser,
@@ -31,7 +33,8 @@ namespace RhythmGame.Api.Controllers
             PullGachaUseCase getGachaUseCase,
             ExchangePityUseCase exchangePityUseCase,
             GetPityStatusUseCase getPityStatusUseCase,
-            GetGachaHistoryUseCase getGachaHistoryUseCase
+            GetGachaHistoryUseCase getGachaHistoryUseCase,
+            StartPlaySessionUseCase startPlaySessionUseCase
             )
         {
             _currentUser = currentUser;
@@ -41,6 +44,7 @@ namespace RhythmGame.Api.Controllers
             _exchangePityUseCase = exchangePityUseCase;
             _getPityStatusUseCase = getPityStatusUseCase;
             _getGachaHistoryUseCase = getGachaHistoryUseCase;
+            _startPlaySessionUseCase = startPlaySessionUseCase;
         }
 
         [HttpGet("wallet")]
@@ -58,7 +62,7 @@ namespace RhythmGame.Api.Controllers
         [HttpGet("inventory")]
         public async Task<ActionResult<IReadOnlyList<SongDto>>> GetMeInventory(CancellationToken ct = default)
         {
-            if(_currentUser.UserId is not long userId)
+            if (_currentUser.UserId is not long userId)
             {
                 return Unauthorized();
             }
@@ -89,7 +93,7 @@ namespace RhythmGame.Api.Controllers
                 return Ok(result);
 
             }
-            catch (InsufficientCoinException ex) 
+            catch (InsufficientCoinException ex)
             {
                 return StatusCode(402, new { ex.Required, ex.Current }); // 돈없음
             }
@@ -107,7 +111,7 @@ namespace RhythmGame.Api.Controllers
             [FromBody] PityExchangeRequest body, CancellationToken ct
             )
         {
-            if (_currentUser.UserId is not long userId) 
+            if (_currentUser.UserId is not long userId)
             {
                 return Unauthorized();
             }
@@ -151,7 +155,7 @@ namespace RhythmGame.Api.Controllers
         [HttpGet("gacha/history")]
         public async Task<ActionResult<IReadOnlyList<GachaHistoryItemDto>>> GachaHistory(CancellationToken ct = default)
         {
-            if(_currentUser.UserId is not long userId)
+            if (_currentUser.UserId is not long userId)
             {
                 return Unauthorized();
             }
@@ -159,6 +163,40 @@ namespace RhythmGame.Api.Controllers
             var history = await _getGachaHistoryUseCase.ExecuteAsync(userId, ct);
 
             return Ok(history);
+        }
+
+        public record PlayStartRequest(int SongId);
+
+        [HttpPost("play/start")]
+        public async Task<ActionResult<PlayStartResponse>> PlayStart(
+            [FromBody] PlayStartRequest body, CancellationToken ct
+            )
+        {
+            if(_currentUser.UserId is not long userId)
+            {
+                return Unauthorized();
+            }
+
+            try
+            {
+                var result = await _startPlaySessionUseCase.ExecuteAsync(userId, body.SongId, ct);
+                return Ok(result);
+            }
+            catch(SongNotFoundException)
+            {
+                // 404 곡 없음
+                return NotFound();
+            }
+            catch (SongNotPlayableException)
+            {
+                // 플레이 불가 409
+                return Conflict();
+            }
+            catch (SongNotOwnedException)
+            {
+                // 권한 없음 403
+                return Forbid();
+            }            
         }
     }
 }
