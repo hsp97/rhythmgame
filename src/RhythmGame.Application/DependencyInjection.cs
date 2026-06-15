@@ -7,6 +7,7 @@ using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Gacha;
+using RhythmGame.Domain.Play;
 
 namespace RhythmGame.Application
 {
@@ -41,6 +42,7 @@ namespace RhythmGame.Application
             services.AddScoped<StartPlaySessionUseCase>();
 
             services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
+            services.AddSingleton(_ => new PlayResultEvaluator());
 
             return services;
         }
