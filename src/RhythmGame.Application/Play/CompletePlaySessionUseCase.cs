@@ -41,9 +41,9 @@ namespace RhythmGame.Application.Play
             )
         {
             var session = await _playRepository.GetBySessionTokenAsync(sessionToken, ct);
-            if (session == null || session.SessionToken != sessionToken)
-            { 
-                throw new PlaySessionExpiredException();
+            if (session == null || session.UserId != userId)
+            {
+                throw new PlaySessionNotFoundException();
             }
 
             // 보상 받았으면 예외처리
@@ -57,18 +57,19 @@ namespace RhythmGame.Application.Play
                 throw new PlaySessionExpiredException();
             }
 
-            var song = await _songRepository.GetByIdAsync(session.SongId, ct);
+            var song = await _songRepository.GetByIdAsync(session.SongId, ct) ?? throw new SongNotFoundException(session.SongId);
 
             // 점수 보상 처리
-            var eval = _evaluator.Evaluate(perfect, great, good, miss, maxCombo);
+            var eval = _evaluator.Evaluate(perfect, great, good, miss, song.NoteCount);
 
-            var wallet = await _walletRepository.GetByUserIdAsync(userId);
+            var wallet = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("지갑 없음");
 
             // 점수 기록 + 보상 지급시 로그 추가 + 보상 지급 여부 전환
             await using var tx = await _uow.BeginTransactionAsync(ct);
             try
             {
                 var score = Score.Create(userId, song.Id, eval.ScoreValue, perfect, great, good, miss, maxCombo);
+                _playRepository.AddScore(score);
 
                 if (eval.RewardCoin > 0) 
                 {
@@ -87,7 +88,7 @@ namespace RhythmGame.Application.Play
                 throw;
             }
 
-            return PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
+            return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
 
         }
     }

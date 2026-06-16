@@ -25,6 +25,7 @@ namespace RhythmGame.Api.Controllers
         private readonly GetPityStatusUseCase _getPityStatusUseCase;
         private readonly GetGachaHistoryUseCase _getGachaHistoryUseCase;
         private readonly StartPlaySessionUseCase _startPlaySessionUseCase;
+        private readonly CompletePlaySessionUseCase _completePlaySessionUseCase;
 
         public MeController(
             ICurrentUserService currentUser,
@@ -34,7 +35,8 @@ namespace RhythmGame.Api.Controllers
             ExchangePityUseCase exchangePityUseCase,
             GetPityStatusUseCase getPityStatusUseCase,
             GetGachaHistoryUseCase getGachaHistoryUseCase,
-            StartPlaySessionUseCase startPlaySessionUseCase
+            StartPlaySessionUseCase startPlaySessionUseCase,
+            CompletePlaySessionUseCase completePlaySessionUseCase
             )
         {
             _currentUser = currentUser;
@@ -45,6 +47,7 @@ namespace RhythmGame.Api.Controllers
             _getPityStatusUseCase = getPityStatusUseCase;
             _getGachaHistoryUseCase = getGachaHistoryUseCase;
             _startPlaySessionUseCase = startPlaySessionUseCase;
+            _completePlaySessionUseCase = completePlaySessionUseCase;
         }
 
         [HttpGet("wallet")]
@@ -197,6 +200,45 @@ namespace RhythmGame.Api.Controllers
                 // 권한 없음 403
                 return Forbid();
             }            
+        }
+
+        public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo);
+
+        [HttpPost("play/complete")]
+        public async Task<ActionResult<PlayCompleteResponse>> PlayComplete(
+            [FromBody] PlayCompleteRequest body, CancellationToken ct
+            )
+        {
+            if(_currentUser.UserId is not long userId)
+            {
+                return Unauthorized();
+            }
+
+            try
+            {
+                var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo, ct);
+                return Ok(result);
+            }
+            catch(PlaySessionNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (PlaySessionExpiredException)
+            {
+                return StatusCode(409); // 세션만료
+            }
+            catch (RewardAlreadyClaimedException)
+            {
+                return Conflict();  // 봉상 받음
+            }
+            catch (ConcurrencyConflictException)
+            {
+                return Conflict();  // 동시 충돌
+            }
+            catch (SongNotFoundException)
+            {
+                return NotFound();
+            }
         }
     }
 }
