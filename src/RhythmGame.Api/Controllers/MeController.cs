@@ -219,7 +219,7 @@ namespace RhythmGame.Api.Controllers
                 var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo, ct);
                 return Ok(result);
             }
-            catch(PlaySessionNotFoundException)
+            catch (PlaySessionNotFoundException)
             {
                 return NotFound();
             }
@@ -238,6 +238,10 @@ namespace RhythmGame.Api.Controllers
             catch (SongNotFoundException)
             {
                 return NotFound();
+            }
+            catch (CheatDetectedException ex)
+            {
+                return BadRequest(new { ex.Reason });
             }
         }
     }

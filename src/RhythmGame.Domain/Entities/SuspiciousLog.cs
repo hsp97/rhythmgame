@@ -12,7 +12,7 @@
 
         private SuspiciousLog() { }
 
-        public static SuspiciousLog Create(long id, long userId, string reason, string detail) 
+        public static SuspiciousLog Create(long userId, string reason, string detail) 
         {
             return new SuspiciousLog
             {

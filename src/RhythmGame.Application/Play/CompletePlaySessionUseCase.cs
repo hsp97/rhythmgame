@@ -3,6 +3,7 @@ using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Entities;
 using RhythmGame.Domain.Play;
+using System.Text.Json;
 
 namespace RhythmGame.Application.Play
 {
@@ -14,19 +15,23 @@ namespace RhythmGame.Application.Play
         private readonly PlayResultEvaluator _evaluator;
         private readonly IUnitOfWork _uow;
 
+        private readonly PlayResultValidator _validator;
+
         // 플레이 완료
         public CompletePlaySessionUseCase(
             IPlayRepository playRepository,
             ISongRepository songRepository,
             IWalletRepository walletRepository,
             PlayResultEvaluator evaluator,
-            IUnitOfWork uow)
+            IUnitOfWork uow,
+            PlayResultValidator validator)
         {
             _playRepository = playRepository;
             _songRepository = songRepository;
             _walletRepository = walletRepository;
             _evaluator = evaluator;
             _uow = uow;
+            _validator = validator;
         }
 
         public async Task<PlayCompleteResponse> ExecuteAsync(
@@ -59,6 +64,32 @@ namespace RhythmGame.Application.Play
 
             var song = await _songRepository.GetByIdAsync(session.SongId, ct) ?? throw new SongNotFoundException(session.SongId);
 
+            // 검증
+            var validation = _validator.Validate(perfect, great, good, miss, maxCombo, song.NoteCount);
+            if (!validation.IsValid)
+            {
+                var detail = JsonSerializer.Serialize(new {
+                    perfect = perfect,
+                    great = great,
+                    good = good,
+                    miss = miss,
+                    maxCombo = maxCombo,
+                    expectedNoteCount = song.NoteCount,
+                    songId = song.Id
+                });
+
+                // 로그 추가
+                _playRepository.AddSuspiciousLog(SuspiciousLog.Create(userId, validation.Reason ?? "unknown", detail));
+
+                await _uow.SaveChangesAsync(ct);
+
+                throw new CheatDetectedException(validation.Reason ?? "unknown");
+            }
+
+
+
+
+
             // 점수 보상 처리
             var eval = _evaluator.Evaluate(perfect, great, good, miss, song.NoteCount);
 
@@ -87,7 +118,7 @@ namespace RhythmGame.Application.Play
                 await tx.RollbackAsync(ct);
                 throw;
             }
-
+            
             return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
 
         }

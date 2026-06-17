@@ -15,5 +15,8 @@ namespace RhythmGame.Application.Play
 
         // 코인 감사 로그 추가
         void AddCoinGrant(CoinGrant grant);
+
+        // 의심 로그 추가
+        void AddSuspiciousLog(SuspiciousLog log);
     }
 }

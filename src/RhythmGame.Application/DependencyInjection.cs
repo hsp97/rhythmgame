@@ -40,10 +40,11 @@ namespace RhythmGame.Application
             services.AddScoped<GetPityStatusUseCase>();
             services.AddScoped<GetGachaHistoryUseCase>();
             services.AddScoped<StartPlaySessionUseCase>();
-            services.AddScoped<StartPlaySessionUseCase>();
+            services.AddScoped<CompletePlaySessionUseCase>();
 
             services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
             services.AddSingleton(_ => new PlayResultEvaluator());
+            services.AddSingleton(_ => new PlayResultValidator());
 
             return services;
         }

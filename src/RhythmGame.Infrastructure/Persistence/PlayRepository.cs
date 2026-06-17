@@ -32,5 +32,10 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return await _db.PlaySessions.FirstOrDefaultAsync(p => p.SessionToken == sessionToken, ct);
         }
+
+        public void AddSuspiciousLog(SuspiciousLog log)
+        {
+            _db.SuspiciousLogs.Add(log);
+        }
     }
 }
