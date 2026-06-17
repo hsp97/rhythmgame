@@ -26,6 +26,7 @@ namespace RhythmGame.Api.Controllers
         private readonly GetGachaHistoryUseCase _getGachaHistoryUseCase;
         private readonly StartPlaySessionUseCase _startPlaySessionUseCase;
         private readonly CompletePlaySessionUseCase _completePlaySessionUseCase;
+        private readonly IRateLimiter _rateLimiter;
 
         public MeController(
             ICurrentUserService currentUser,
@@ -36,7 +37,8 @@ namespace RhythmGame.Api.Controllers
             GetPityStatusUseCase getPityStatusUseCase,
             GetGachaHistoryUseCase getGachaHistoryUseCase,
             StartPlaySessionUseCase startPlaySessionUseCase,
-            CompletePlaySessionUseCase completePlaySessionUseCase
+            CompletePlaySessionUseCase completePlaySessionUseCase,
+            IRateLimiter rateLimiter
             )
         {
             _currentUser = currentUser;
@@ -48,6 +50,7 @@ namespace RhythmGame.Api.Controllers
             _getGachaHistoryUseCase = getGachaHistoryUseCase;
             _startPlaySessionUseCase = startPlaySessionUseCase;
             _completePlaySessionUseCase = completePlaySessionUseCase;
+            _rateLimiter = rateLimiter;
         }
 
         [HttpGet("wallet")]
@@ -88,6 +91,12 @@ namespace RhythmGame.Api.Controllers
             if (string.IsNullOrWhiteSpace(idempotencyKey))
             {
                 return BadRequest("멱등성 키 없음");
+            }
+
+            // 분당 10회 요청 limit
+            if(!await _rateLimiter.TryAcquireAsync($"ratelimit:gacha:{userId}", 10, 60))
+            {
+                return StatusCode(429); // too many request
             }
 
             try
@@ -168,6 +177,7 @@ namespace RhythmGame.Api.Controllers
             return Ok(history);
         }
 
+        // 플레이 시작
         public record PlayStartRequest(int SongId);
 
         [HttpPost("play/start")]
@@ -202,6 +212,7 @@ namespace RhythmGame.Api.Controllers
             }            
         }
 
+        // 플레이 완료
         public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo);
 
         [HttpPost("play/complete")]
