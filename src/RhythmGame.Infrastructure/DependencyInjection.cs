@@ -10,9 +10,7 @@ using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Infrastructure.Persistence;
 using RhythmGame.Infrastructure.Security;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using StackExchange.Redis;
 
 namespace RhythmGame.Infrastructure
 {
@@ -45,6 +43,12 @@ namespace RhythmGame.Infrastructure
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)
                 );
+
+            // redis 설정
+            var redisConn = configuration["Redis"] ?? "localhost:6379";
+
+            // thread-safe ( 동시 요청해도 안전하게 처리 ) => 수명 설정을 scoped 로 하지 않아도 됨
+            services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConn));
 
             return services;
         }
