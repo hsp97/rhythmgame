@@ -11,6 +11,6 @@
         Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int count);
 
         // 유저 등수
-        Task<RankingEntry?> GetUserRankAsync(int songId, int userId);
+        Task<RankingEntry?> GetUserRankAsync(int songId, long userId);
     }
 }

@@ -34,7 +34,7 @@ namespace RhythmGame.Infrastructure.Ranking
         }
 
         // 유저 랭크
-        public async Task<RankingEntry?> GetUserRankAsync(int songId, int userId)
+        public async Task<RankingEntry?> GetUserRankAsync(int songId, long userId)
         {
             var db = _redis.GetDatabase();
             var key = Key(songId);

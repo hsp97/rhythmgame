@@ -1,4 +1,5 @@
 ﻿using RhythmGame.Application.Common;
+using RhythmGame.Application.Ranking;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Entities;
@@ -16,7 +17,7 @@ namespace RhythmGame.Application.Play
         private readonly IUnitOfWork _uow;
 
         private readonly PlayResultValidator _validator;
-
+        private readonly IRankingService _rankingService;
         // 플레이 완료
         public CompletePlaySessionUseCase(
             IPlayRepository playRepository,
@@ -24,7 +25,9 @@ namespace RhythmGame.Application.Play
             IWalletRepository walletRepository,
             PlayResultEvaluator evaluator,
             IUnitOfWork uow,
-            PlayResultValidator validator)
+            PlayResultValidator validator,
+            IRankingService rankingService
+            )
         {
             _playRepository = playRepository;
             _songRepository = songRepository;
@@ -32,6 +35,7 @@ namespace RhythmGame.Application.Play
             _evaluator = evaluator;
             _uow = uow;
             _validator = validator;
+            _rankingService = rankingService;
         }
 
         public async Task<PlayCompleteResponse> ExecuteAsync(
@@ -86,10 +90,6 @@ namespace RhythmGame.Application.Play
                 throw new CheatDetectedException(validation.Reason ?? "unknown");
             }
 
-
-
-
-
             // 점수 보상 처리
             var eval = _evaluator.Evaluate(perfect, great, good, miss, song.NoteCount);
 
@@ -118,7 +118,10 @@ namespace RhythmGame.Application.Play
                 await tx.RollbackAsync(ct);
                 throw;
             }
-            
+
+            // 랭킹 캐시 업데이트
+            await _rankingService.UpdateScoreAsync(song.Id, userId, eval.ScoreValue);
+
             return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
 
         }
