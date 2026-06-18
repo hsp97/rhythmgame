@@ -120,7 +120,15 @@ namespace RhythmGame.Application.Play
             }
 
             // 랭킹 캐시 업데이트
-            await _rankingService.UpdateScoreAsync(song.Id, userId, eval.ScoreValue);
+            try
+            {
+                await _rankingService.UpdateScoreAsync(song.Id, userId, eval.ScoreValue);
+            }
+            catch
+            {
+                // 실패해도 보상은 주도록
+            }
+            
 
             return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
 
