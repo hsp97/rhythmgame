@@ -6,9 +6,11 @@ using RhythmGame.Application.Common;
 using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
 using RhythmGame.Application.Play;
+using RhythmGame.Application.Ranking;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Infrastructure.Persistence;
+using RhythmGame.Infrastructure.Ranking;
 using RhythmGame.Infrastructure.RateLimiting;
 using RhythmGame.Infrastructure.Security;
 using StackExchange.Redis;
@@ -41,6 +43,7 @@ namespace RhythmGame.Infrastructure
 
             services.AddScoped<IPlayRepository, PlayRepository>();
             
+
             services.Configure<JwtOptions>(
                 configuration.GetSection(JwtOptions.SectionName)
                 );
@@ -49,7 +52,8 @@ namespace RhythmGame.Infrastructure
             var redisConn = configuration["Redis"] ?? "localhost:6379";
             // thread-safe ( 동시 요청해도 안전하게 처리 ) => 수명 설정을 scoped 로 하지 않아도 됨
             services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConn));
-            
+
+            services.AddScoped<IRankingService, RedisRankingService>();
             services.AddSingleton<IRateLimiter, RedisRateLimiter>();
 
             return services;
