@@ -90,7 +90,7 @@ namespace RhythmGame.Application.Play
                 throw new CheatDetectedException(validation.Reason ?? "unknown");
             }
 
-            // 점수 보상 처리
+            // 점수 보상 계산
             var eval = _evaluator.Evaluate(perfect, great, good, miss, song.NoteCount);
 
             var wallet = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("지갑 없음");

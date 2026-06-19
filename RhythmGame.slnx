@@ -5,4 +5,7 @@
     <Project Path="src/RhythmGame.Domain/RhythmGame.Domain.csproj" />
     <Project Path="src/RhythmGame.Infrastructure/RhythmGame.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RhythmGame.LoadTests/RhythmGame.LoadTests.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,16 @@
+2026-06-19 17:47:29.821 +09:00 [INF] [ThreadId:2] NBomber 6.4.1 started a new session: 2026-06-19_08-47-29_b9f211bc
+2026-06-19 17:47:29.859 +09:00 [INF] [ThreadId:2] NBomber started as single node
+2026-06-19 17:47:29.861 +09:00 [INF] [ThreadId:2] License validation....
+2026-06-19 17:47:29.861 +09:00 [WRN] [ThreadId:2] THIS VERSION IS FREE ONLY FOR PERSONAL USE. You can't use it for an organization.
+2026-06-19 17:47:29.911 +09:00 [INF] [ThreadId:2] Reports folder: D:\rhythmgame\tests\RhythmGame.LoadTests\bin\Release\net10.0\reports\2026-06-19_08-47-29_b9f211bc
+2026-06-19 17:47:29.912 +09:00 [INF] [ThreadId:2] Plugins: no plugins were loaded
+2026-06-19 17:47:29.912 +09:00 [INF] [ThreadId:2] Reporting sinks: no reporting sinks were loaded
+2026-06-19 17:47:29.912 +09:00 [INF] [ThreadId:2] Starting init...
+2026-06-19 17:47:29.919 +09:00 [INF] [ThreadId:2] Target scenarios: health_smoke
+2026-06-19 17:47:29.921 +09:00 [INF] [ThreadId:2] Init finished
+2026-06-19 17:47:29.936 +09:00 [INF] [ThreadId:2] Starting bombing...
+2026-06-19 17:47:34.035 +09:00 [WRN] [ThreadId:5] Stopping test early: Stopping test because of too many fails. Scenario 'health_smoke' contains '6551' fails.
+2026-06-19 17:47:34.053 +09:00 [INF] [ThreadId:7] Waiting on scenarios completion...
+2026-06-19 17:47:37.068 +09:00 [INF] [ThreadId:18] Calculating final statistics...
+2026-06-19 17:47:37.658 +09:00 [INF] [ThreadId:18] Reports saved in folder: D:\rhythmgame\reports\2026-06-19_08-47-29_b9f211bc
+2026-06-19 17:47:37.659 +09:00 [WRN] [ThreadId:18] THIS VERSION IS FREE ONLY FOR PERSONAL USE. You can't use it for an organization.
