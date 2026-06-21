@@ -94,10 +94,12 @@ namespace RhythmGame.Api.Controllers
             }
 
             // 분당 10회 요청 limit
+            /*
             if(!await _rateLimiter.TryAcquireAsync($"ratelimit:gacha:{userId}", 10, 60))
             {
                 return StatusCode(429); // too many request
             }
+            */
 
             try
             {
@@ -112,6 +114,10 @@ namespace RhythmGame.Api.Controllers
             catch (ConcurrencyConflictException)
             {
                 return Conflict(); // 409 — 동시 가챠 충돌, 클라가 재시도
+            }
+            catch (IdempotencyConflictException)
+            {
+                return Conflict();   // 409 — 동시 중복 요청. 클라가 재시도하면 멱등 캐시(상단)로 200
             }
         }
 

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using Npgsql;
 using RhythmGame.Application.Common;
 using System;
 using System.Collections.Generic;
@@ -32,6 +33,12 @@ namespace RhythmGame.Infrastructure.Persistence
             {
                 // 동시 가챠 등으로 version 토큰이 어긋나면 여기로. Application이 아는 예외로 변환.
                 throw new ConcurrencyConflictException("동시 이벤트 발생 ", ex);
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException pg
+                                   && pg.SqlState == PostgresErrorCodes.UniqueViolation)
+            {
+                // 같은 멱등성 키로 동시 삽입 → 중복. Application이 아는 예외로 변환.
+                throw new IdempotencyConflictException("중복 요청(멱등성 키 충돌)", ex);
             }
         }
     }
