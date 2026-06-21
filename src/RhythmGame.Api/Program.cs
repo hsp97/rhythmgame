@@ -1,10 +1,21 @@
-using RhythmGame.Api.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using RhythmGame.Api.Authentication;
 using RhythmGame.Application;
-using RhythmGame.Infrastructure;
 using RhythmGame.Application.Common;
+using RhythmGame.Infrastructure;
+using Scalar.AspNetCore;
+using Serilog;
+using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Serilog: 콘솔 구조화 로깅 + 기본 프레임워크 로그는 Warning으로 (소음 제거)
+builder.Host.UseSerilog((context, config) =>
+    config
+        .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+        .Enrich.FromLogContext()
+        .WriteTo.Console());
 
 // Add services to the container.
 
@@ -51,10 +62,13 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+app.UseSerilogRequestLogging(); // 요청 1건당 한 줄(메서드·경로·상태·소요시간) 요약 로그
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi();              // /openapi/v1.json (스펙 JSON 생성)
+    app.MapScalarApiReference();   // /scalar/v1 (스펙을 UI로 보여줌)
 }
 
 // app.UseHttpsRedirection();   //운영 배포시 다시 켜야됨
