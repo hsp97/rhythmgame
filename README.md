@@ -12,7 +12,7 @@ Clean Architecture로 구현
 - **로깅**: Serilog
 
 ## 아키텍처 — Clean Architecture 4계층
-![Clean Architecture](docs/architecture.svg)
+![Architecture](./architecture.svg)
 
 ## 핵심 기능
 - JWT 인증
@@ -61,7 +61,7 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 | POST | `/me/play/start` · `/me/play/complete` | 플레이 세션 / 보상 |
 | GET | `/ranking/songs/{id}` · `/ranking/songs/{id}/me` | 랭킹 / 내 등수 |
 
-## 부하 테스트 (NBomber)  ⭐
+## 부하 테스트 (NBomber)
 | 시나리오 | 결과 |
 |---|---|
 | 헬스체크 baseline | RPS = 2311.07, p95 = 12.75ms |
@@ -76,8 +76,8 @@ docker compose up -d
 # 2) DB 마이그레이션
 dotnet ef database update --startup-project src/RhythmGame.Api
 # 3) 서버
-dotnet run --project src/RhythmGame.Api   # http://localhost:5258
-# API 문서: http://localhost:5258/scalar/v1
+dotnet run --project src/RhythmGame.Api
+API 문서: http://localhost:5258/scalar/v1
 # 4) 부하 테스트
 dotnet run --project tests/RhythmGame.LoadTests -c Release
 
