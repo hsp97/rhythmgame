@@ -22,10 +22,10 @@ Clean Architecture로 구현
 - 치트 방지 시스템
 
 ## 프로젝트 구조
-Api → Controllers, DI 조립 (Composition Root)
-Application → UseCase, DTO, 포트(인터페이스)
-Domain → 엔티티, 도메인 서비스, 비즈니스 규칙 (의존성 0)
-Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain 엔티티 의존)
+Api → Controllers, DI 조립 (Composition Root) <br>
+Application → UseCase, DTO, 포트(인터페이스) <br>
+Domain → 엔티티, 도메인 서비스, 비즈니스 규칙 (의존성 0) <br>
+Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain 엔티티 의존) <br>
 
 **의존성 역전(DIP)**: Application이 인터페이스를 정의하고 Infrastructure가 구현 → **Domain/Application은 DB·Redis를 모른다.** 모든 의존은 안쪽(Domain)을 향한다.
 
@@ -64,9 +64,9 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 ## 부하 테스트 (NBomber)
 | 시나리오 | 결과 |
 |---|---|
-| 헬스체크 baseline | RPS = 2311.07, p95 = 12.75ms |
+| 헬스체크 baseline | RPS = 2311.07, <br> p95 = 12.75ms |
 | 멱등성(같은 키 동시) | 수천 요청 → gacha_pull **1행**, 차감 **1회** |
-| 경합(다른 키 동시) | 무결성 식 성립, 이중차감 0, 500 0 |
+| 경합(다른 키 동시) | 무결성 식 성립, <br> 이중차감 0, 500 0 |
 **발견·수정한 버그**: 멱등성 동시성 테스트에서 동시 삽입 시 UNIQUE 위반이 **500**으로 새는 걸 발견 → 도메인 예외로 변환해 **409로 처리**(클라 재시도 → 캐시 200). 
 > *부하테스트로 동시성 버그 발견 → 체크시간과 사용시간 차이로 인한 버그 → 수정 → 재검증*
 
@@ -76,7 +76,7 @@ docker compose up -d
 # 2) DB 마이그레이션
 dotnet ef database update --startup-project src/RhythmGame.Api
 # 3) 서버
-dotnet run --project src/RhythmGame.Api
+dotnet run --project src/RhythmGame.Api <br>
 API 문서: http://localhost:5258/scalar/v1
 # 4) 부하 테스트
 dotnet run --project tests/RhythmGame.LoadTests -c Release
