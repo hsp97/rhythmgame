@@ -50,11 +50,11 @@ namespace RhythmGame.Domain.Entities
         }
 
         // 구글 로그인 유저 생성
-        public static User CreaterGoogleUser(string googleSub, string email, string username)
+        public static User CreateGoogleUser(string googleSub, string email, string username)
         {
             if (string.IsNullOrWhiteSpace(googleSub)) 
             {
-                throw new ArgumentException("구글 이메일 필수", nameof(googleSub));
+                throw new ArgumentException("구글 sub 필수", nameof(googleSub));
             }
 
             return new User
