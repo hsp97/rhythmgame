@@ -16,8 +16,6 @@ namespace RhythmGame.Api.Authentication
             IConfiguration configuration
             )
         {
-            
-            
             var jwtSection = configuration.GetSection(JwtOptions.SectionName);
             var jwtOptions = jwtSection.Get<JwtOptions>() ?? throw new InvalidOperationException("Jwt configuration is missing.");
 
