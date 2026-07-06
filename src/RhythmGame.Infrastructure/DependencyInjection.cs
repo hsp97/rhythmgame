@@ -43,10 +43,13 @@ namespace RhythmGame.Infrastructure
 
             services.AddScoped<IPlayRepository, PlayRepository>();
             
+            // JWT 옵션 등록 (appsetting.json)
+            services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
 
-            services.Configure<JwtOptions>(
-                configuration.GetSection(JwtOptions.SectionName)
-                );
+            // 구글 로그인 옵션 등록 (appsetting.json)
+            services.Configure<GoogleAuthOptions>(configuration.GetSection(GoogleAuthOptions.SectionName));
+            // 검증기 등록
+            services.AddSingleton<IGoogleTokenVerifier, GoogleTokenVerifier>();
 
             // redis 설정
             var redisConn = configuration["Redis"] ?? "localhost:6379";
@@ -55,6 +58,8 @@ namespace RhythmGame.Infrastructure
 
             services.AddScoped<IRankingService, RedisRankingService>();
             services.AddSingleton<IRateLimiter, RedisRateLimiter>();
+
+            
 
             return services;
         }
