@@ -45,5 +45,9 @@ namespace RhythmGame.Infrastructure.Persistence
             _db.PityCounters.Add(pityCounter);
         }
 
+        public Task<User?> GetByGoogleSubAsync(string googleSub, CancellationToken ct = default)
+        {
+            return _db.Users.FirstOrDefaultAsync(u => u.GoogleSub == googleSub, ct);
+        }
     }
 }

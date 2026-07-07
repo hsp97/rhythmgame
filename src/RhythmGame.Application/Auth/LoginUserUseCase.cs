@@ -2,7 +2,7 @@
 
 namespace RhythmGame.Application.Auth
 {
-    public class LoginUserUseCase : ILoginUserUseCase
+    public class LoginUserUseCase
     {
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;

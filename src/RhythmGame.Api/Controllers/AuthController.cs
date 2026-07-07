@@ -14,11 +14,13 @@ namespace RhythmGame.Api.Controllers
 
         private readonly RegisterUserUseCase _registerUserUseCase;
         private readonly LoginUserUseCase _loginUserUseCase;
+        private readonly GoogleLoginUseCase _googleLoginUseCase;
 
-        public AuthController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase)
+        public AuthController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GoogleLoginUseCase googleLoginUseCase)
         {
             _registerUserUseCase = registerUserUseCase;
             _loginUserUseCase = loginUserUseCase;
+            _googleLoginUseCase = googleLoginUseCase;
         }
 
         [HttpPost("register")]
@@ -52,6 +54,23 @@ namespace RhythmGame.Api.Controllers
                 return Ok(response);
             }
             catch(InvalidCredentialsException ex)
+            {
+                return Unauthorized(new { error = ex.Message });
+            }
+        }
+
+        [HttpPost("google")]
+        public async Task<ActionResult<LoginUserResponse>> GoogleLogin(
+            [FromBody] GoogleLoginRequest request,
+            CancellationToken ct
+            )
+        {
+            try
+            {
+                var response = await _googleLoginUseCase.ExecuteAsync(request.IdToken, ct);
+                return Ok(response);
+            }
+            catch(InvalidGoogleTokenException ex)
             {
                 return Unauthorized(new { error = ex.Message });
             }

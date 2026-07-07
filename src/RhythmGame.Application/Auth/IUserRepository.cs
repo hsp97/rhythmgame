@@ -13,6 +13,8 @@ namespace RhythmGame.Application.Auth
         void AddWallet(Wallet wallet);  // 지갑 추가
         void AddPityCounter(PityCounter pityCounter);   // 천장 추가
 
+        Task<User?> GetByGoogleSubAsync(string googleSub, CancellationToken ct = default);  // 구글 sub 조회
+
         // Task AddAsync(User user, CancellationToken ct = default);
 
         // 저장은 unit of work에서 담당, transaction 처리때문
