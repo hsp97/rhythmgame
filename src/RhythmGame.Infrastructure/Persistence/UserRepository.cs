@@ -49,5 +49,12 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return _db.Users.FirstOrDefaultAsync(u => u.GoogleSub == googleSub, ct);
         }
+
+        public async Task<Dictionary<long, string>> GetUsernamesByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default)
+        {
+            return await _db.Users
+                .Where(u => ids.Contains(u.Id))
+                .ToDictionaryAsync(u => u.Id, u => u.Username, ct);   // key=id, value=
+        }
     }
 }

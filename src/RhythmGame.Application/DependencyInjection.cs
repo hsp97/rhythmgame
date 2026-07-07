@@ -3,6 +3,7 @@ using RhythmGame.Application.Auth;
 using RhythmGame.Application.Gacha;
 using RhythmGame.Application.Inventorys;
 using RhythmGame.Application.Play;
+using RhythmGame.Application.Ranking;
 using RhythmGame.Application.Songs;
 using RhythmGame.Application.Users;
 using RhythmGame.Application.Wallets;
@@ -42,6 +43,7 @@ namespace RhythmGame.Application
             services.AddScoped<StartPlaySessionUseCase>();
             services.AddScoped<CompletePlaySessionUseCase>();
             services.AddScoped<GoogleLoginUseCase>();
+            services.AddScoped<GetRankingUseCase>();
 
             services.AddSingleton(_ => new GachaRoller(Random.Shared));         // 순수 도메인 서비스(무상태)
             services.AddSingleton(_ => new PlayResultEvaluator());

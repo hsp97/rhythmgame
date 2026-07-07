@@ -15,6 +15,8 @@ namespace RhythmGame.Application.Auth
 
         Task<User?> GetByGoogleSubAsync(string googleSub, CancellationToken ct = default);  // 구글 sub 조회
 
+        Task<Dictionary<long, string>> GetUsernamesByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default);   // 유저 이름, id 전체 가져오기
+
         // Task AddAsync(User user, CancellationToken ct = default);
 
         // 저장은 unit of work에서 담당, transaction 처리때문

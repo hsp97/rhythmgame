@@ -10,15 +10,15 @@ namespace RhythmGame.Api.Controllers
     [Route("ranking")]
     public class RankingController : ControllerBase
     {
-        private readonly IRankingService _rankingService;
+        private readonly GetRankingUseCase _getRankingUseCase;
         private readonly ICurrentUserService _currentUserService;
 
         public RankingController(
-            IRankingService rankingService,
+            GetRankingUseCase getRankingUseCase,
             ICurrentUserService currentUserService
             )
         {
-            _rankingService = rankingService;
+            _getRankingUseCase = getRankingUseCase;
             _currentUserService = currentUserService;
         }
 
@@ -31,7 +31,7 @@ namespace RhythmGame.Api.Controllers
             // 안전 범위로 클램프
             count = Math.Clamp(count, 1, 100);
 
-            var top = await _rankingService.GetTopAsync(songId, count);
+            var top = await _getRankingUseCase.TopAsync(songId, count);
 
             return Ok(top);
         }
@@ -46,7 +46,7 @@ namespace RhythmGame.Api.Controllers
                 return Unauthorized();
             }
 
-            var entry = await _rankingService.GetUserRankAsync(songId, userId);
+            var entry = await _getRankingUseCase.MyRankAsync(songId, userId);
             if(entry == null)
             {
                 return NotFound();

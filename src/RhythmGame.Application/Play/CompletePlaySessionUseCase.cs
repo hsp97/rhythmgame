@@ -129,7 +129,6 @@ namespace RhythmGame.Application.Play
                 // 실패해도 보상은 주도록
             }
             
-
             return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);
 
         }
