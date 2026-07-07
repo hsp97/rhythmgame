@@ -67,7 +67,7 @@ namespace RhythmGame.Api.Controllers
         {
             try
             {
-                var response = await _googleLoginUseCase.ExecuteAsync(request.IdToken, ct);
+                var response = await _googleLoginUseCase.ExecuteAsync(request.Code, request.CodeVerifier, request.RedirectUri, ct);
                 return Ok(response);
             }
             catch(InvalidGoogleTokenException ex)

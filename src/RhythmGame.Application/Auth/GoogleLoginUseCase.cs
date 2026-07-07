@@ -21,10 +21,10 @@ namespace RhythmGame.Application.Auth
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<LoginUserResponse> ExecuteAsync(string idToken, CancellationToken ct = default)
+        public async Task<LoginUserResponse> ExecuteAsync(string code, string codeVerifier, string redirectUri, CancellationToken ct = default)
         {
             // 구글 id 토큰 검증
-            var info = await _googleVerifier.VerifyAsync(idToken, ct);
+            var info = await _googleVerifier.ExchangeCodeAsync(code, codeVerifier, redirectUri, ct);
 
             // sub 유저 정보 조회
             var user = await _userRepository.GetByGoogleSubAsync(info.Sub, ct);
