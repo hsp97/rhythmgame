@@ -30,12 +30,16 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 **의존성 역전(DIP)**: Application이 인터페이스를 정의하고 Infrastructure가 구현 → **Domain/Application은 DB·Redis를 모른다.** 모든 의존은 안쪽(Domain)을 향한다.
 
 ## 핵심 기능
-- **인증**: 회원가입(BCrypt) / 로그인 / JWT
-- **가챠**: 서버 권위 난수(등급→곡), 중복 환원, 천장(pity) 누적·교환
-- **플레이 루프**: 2단계 세션(start→complete), 서버 권위 점수·보상 산정
-- **경제**: 단일 재화(coin) 순환 — 클리어 보상 → 가챠 소비, `coin_grants` 감사 원장
-- **랭킹**: Redis ZSET 곡별 리더보드 (상위 N / 내 등수)
-- **치트 방지**: 세션 만료 · 결과 검증(판정 합/콤보) · rate limit
+| 도메인 | 기능 |
+|---|---|
+| 인증 | 로그인(JWT/BCrypt), **구글 소셜 로그인(OIDC, PKCE 하이브리드)** |
+| 곡 | 곡 목록(무료/유료, 플레이 가능 여부) |
+| 재화 | 지갑 잔액, 코인 증감 원장(`coin_grants`) |
+| 가챠 | 곡 뽑기 서버 권위 난수(등급→곡), 중복 시 코인 환불, **천장(Pity)** 누적·교환, 이력 |
+| 플레이 | 2단계 세션(start/complete), **서버 권위 보상 산정** |
+| 치트 방지 | 세션 만료, 보상 중복 방지, 판정 통계 이상치 + 의심 로그 |
+| 랭킹 | Redis ZSET 곡별 리더보드(닉네임 조인), 내 등수 |
+| 운영 | rate limit, 헬스체크, 구조적 로깅, OpenAPI 문서 |
 
 ### 멱등성 — 앱 체크 + DB UNIQUE 이중 방어
 클라가 `Idempotency-Key`를 발급. 앱 레벨 조회는 순차 재시도용이지만 TOCTOU라 동시성엔 무력 → **`UNIQUE(user_id, idempotency_key)` 제약이 최후 방어선**으로 중복 삽입을 원천 차단
@@ -53,13 +57,21 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 ## 주요 API
 | 메서드 | 경로 | 설명 |
 |---|---|---|
-| POST | `/auth/register` · `/auth/login` | 회원가입 / 로그인(JWT) |
-| GET | `/me/wallet` · `/me/inventory` | 지갑 / 보유 곡 |
-| POST | `/me/pullGacha` | 가챠 (Idempotency-Key) |
-| POST | `/me/pity/exchange` · GET `/me/pity` | 천장 교환 / 상태 |
+| POST | `/auth/register` · `/auth/login` . `/auth/google` | 회원가입 / 로그인(JWT) / **구글 로그인 (code 교환 → JWT)**|
+| GET | `/users/me` | 내 프로필 |
+| GET | `/songs` | 곡 목록 |
+| GET | `/me/wallet` | 지갑 잔액 |
+| GET | `/me/inventory` | 보유 곡 (JOIN → DTO Projection) |
+| POST | `/me/pullGacha` | 가챠 (`Idempotency-Key`) |
+| GET | `/me/pity` · POST `/me/pity/exchange` | 천장 상태/교환 |
 | GET | `/me/gacha/history` | 가챠 이력 |
-| POST | `/me/play/start` · `/me/play/complete` | 플레이 세션 / 보상 |
-| GET | `/ranking/songs/{id}` · `/ranking/songs/{id}/me` | 랭킹 / 내 등수 |
+| POST | `/me/play/start` · `/me/play/complete` | 플레이 세션/결과 |
+| GET | `/ranking/songs/{id}` · `/ranking/songs/{id}/me` | 랭킹/내 등수 |
+| GET | `/checkhealth` | | 헬스체크 |
+
+<img width="1865" height="643" alt="image" src="https://github.com/user-attachments/assets/acdb1015-21f7-4e4f-883a-b72767fdf095" />
+<img width="1876" height="701" alt="image" src="https://github.com/user-attachments/assets/cdeb3a4a-7310-4f54-87bf-30e2407c2786" />
+
 
 ## 부하 테스트 (NBomber)
 | 시나리오 | 결과 |
