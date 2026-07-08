@@ -56,5 +56,12 @@ namespace RhythmGame.Infrastructure.Persistence
                 .Where(u => ids.Contains(u.Id))
                 .ToDictionaryAsync(u => u.Id, u => u.Username, ct);   // key=id, value=
         }
+
+        public async Task<Dictionary<long, string?>> GetDisplayNamesByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default)
+        {
+            return await _db.Users
+                .Where(u => ids.Contains(u.Id))
+                .ToDictionaryAsync(u => u.Id, u => u.DisplayName, ct);
+        }
     }
 }

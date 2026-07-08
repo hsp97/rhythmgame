@@ -29,11 +29,11 @@ namespace RhythmGame.Application.Ranking
             var ids = entries.Select(e => e.UserId).ToList();
 
             // 상위 id 들 닉네임
-            var names = await _userRepository.GetUsernamesByIdsAsync(ids, ct);
+            var names = await _userRepository.GetDisplayNamesByIdsAsync(ids, ct);
 
             return entries.Select(e => new RankedPlayerDto(
                 e.UserId,
-                names.TryGetValue(e.UserId, out var name) ? name : "(알 수 없음)",
+                names.TryGetValue(e.UserId, out var name) && !string.IsNullOrEmpty(name) ? name : $"Player{e.UserId}",
                 e.Rank,
                 e.Score
                 )).ToList();

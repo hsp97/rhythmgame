@@ -28,6 +28,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             builder.Property(u => u.GoogleSub).HasColumnName("google_sub").HasMaxLength(255);
 
+            builder.Property(u => u.DisplayName).HasColumnName("display_name").HasMaxLength(64);
+
             // 파티션 인덱스(구글 SUB 있을때만 유니크)
             builder.HasIndex(u => u.GoogleSub).IsUnique().HasFilter("google_sub IS NOT NULL");
 

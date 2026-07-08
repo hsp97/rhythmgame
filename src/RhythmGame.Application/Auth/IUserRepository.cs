@@ -17,6 +17,7 @@ namespace RhythmGame.Application.Auth
 
         Task<Dictionary<long, string>> GetUsernamesByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default);   // 유저 이름, id 전체 가져오기
 
+        Task<Dictionary<long, string?>> GetDisplayNamesByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default);   // 공개 닉넴 가져오기
         // Task AddAsync(User user, CancellationToken ct = default);
 
         // 저장은 unit of work에서 담당, transaction 처리때문

@@ -37,7 +37,7 @@ namespace RhythmGame.Application.Auth
                 try
                 {
                     string username = $"google_{info.Sub}"; // username sub로 중복 방지
-                    user = User.CreateGoogleUser(info.Sub, info.Email, username);
+                    user = User.CreateGoogleUser(info.Sub, info.Email, username, info.Name);
 
                     _userRepository.Add(user);
                     await _unitOfWork.SaveChangesAsync(ct); // 저장 후 user.id 선 발급

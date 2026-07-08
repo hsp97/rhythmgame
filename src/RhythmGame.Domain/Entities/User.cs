@@ -17,6 +17,8 @@ namespace RhythmGame.Domain.Entities
         public string? GoogleSub { get; private set; }         // 구글 고유 ID(sub)
         public string? Email { get; private set; }             //
 
+        public string? DisplayName { get; private set; }   // 화면 표시용
+
         public DateTime CreatedAt { get; private set; }
 
         public DateTime? LastLoginAt { get; private set; }
@@ -40,6 +42,7 @@ namespace RhythmGame.Domain.Entities
                 Username = username,
                 PasswordHash = passwordHash,
                 Provider = AuthProvider.Local,
+                DisplayName = username,
                 CreatedAt = DateTime.UtcNow
             };
         }
@@ -50,7 +53,7 @@ namespace RhythmGame.Domain.Entities
         }
 
         // 구글 로그인 유저 생성
-        public static User CreateGoogleUser(string googleSub, string email, string username)
+        public static User CreateGoogleUser(string googleSub, string email, string username, string displayName)
         {
             if (string.IsNullOrWhiteSpace(googleSub)) 
             {
@@ -64,6 +67,7 @@ namespace RhythmGame.Domain.Entities
                 GoogleSub = googleSub,
                 Provider = AuthProvider.Google,
                 PasswordHash = null,
+                DisplayName = displayName,
                 CreatedAt = DateTime.UtcNow
             };
         }
