@@ -367,9 +367,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             DurationMs = 180000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 320,
+                            NoteCount = 557,
                             Rarity = 1,
-                            Title = "Beginner's Melody"
+                            Title = "집으로 가는 길(트릭컬 리바이브 ost)"
                         },
                         new
                         {
@@ -379,9 +379,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             DurationMs = 175000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 300,
+                            NoteCount = 1003,
                             Rarity = 1,
-                            Title = "First Step"
+                            Title = "MAESTRO THEME (TFT OST)"
                         },
                         new
                         {
@@ -394,150 +394,6 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             NoteCount = 410,
                             Rarity = 1,
                             Title = "Pixel Dance"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Bpm = 150m,
-                            ChartHash = "hash04",
-                            DurationMs = 200000,
-                            IsFree = false,
-                            IsPlayable = true,
-                            NoteCount = 450,
-                            Rarity = 1,
-                            Title = "Neon Run"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Bpm = 128m,
-                            ChartHash = "hash05",
-                            DurationMs = 185000,
-                            IsFree = false,
-                            IsPlayable = true,
-                            NoteCount = 360,
-                            Rarity = 1,
-                            Title = "Cloud Hopper"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Bpm = 132m,
-                            ChartHash = "hash06",
-                            DurationMs = 188000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 370,
-                            Rarity = 1,
-                            Title = "Sunset Drive"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Bpm = 100m,
-                            ChartHash = "hash07",
-                            DurationMs = 170000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 280,
-                            Rarity = 1,
-                            Title = "Morning Dew"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Bpm = 95m,
-                            ChartHash = "hash08",
-                            DurationMs = 165000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 260,
-                            Rarity = 1,
-                            Title = "Lazy River"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Bpm = 105m,
-                            ChartHash = "hash09",
-                            DurationMs = 172000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 290,
-                            Rarity = 1,
-                            Title = "Quiet Town"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Bpm = 160m,
-                            ChartHash = "hash10",
-                            DurationMs = 195000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 470,
-                            Rarity = 2,
-                            Title = "Electric Pulse"
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Bpm = 155m,
-                            ChartHash = "hash11",
-                            DurationMs = 192000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 440,
-                            Rarity = 2,
-                            Title = "Crimson Sky"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Bpm = 148m,
-                            ChartHash = "hash12",
-                            DurationMs = 187000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 420,
-                            Rarity = 2,
-                            Title = "Frozen Heart"
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Bpm = 170m,
-                            ChartHash = "hash13",
-                            DurationMs = 205000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 510,
-                            Rarity = 2,
-                            Title = "Thunder Strike"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Bpm = 165m,
-                            ChartHash = "hash14",
-                            DurationMs = 198000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 480,
-                            Rarity = 2,
-                            Title = "Galaxy Express"
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Bpm = 180m,
-                            ChartHash = "hash15",
-                            DurationMs = 210000,
-                            IsFree = false,
-                            IsPlayable = false,
-                            NoteCount = 560,
-                            Rarity = 3,
-                            Title = "Eternal Legend"
                         });
                 });
 
