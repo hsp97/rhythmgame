@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace RhythmGame.Application.Ranking
 {
@@ -49,8 +50,8 @@ namespace RhythmGame.Application.Ranking
                 return null;
             }
                 
-            var names = await _userRepository.GetUsernamesByIdsAsync(new[] { userId }, ct);
-            string username = names.TryGetValue(userId, out var n) ? n : "(알 수 없음)";
+            var names = await _userRepository.GetDisplayNamesByIdsAsync(new[] { userId }, ct);
+            string username = names.TryGetValue(userId, out var name) && !string.IsNullOrEmpty(name) ? name : "(알 수 없음)";
             return new RankedPlayerDto(entry.UserId, username, entry.Rank, entry.Score);
         }
     }
