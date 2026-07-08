@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RhythmGame.Api.Authentication;
 using RhythmGame.Application;
 using RhythmGame.Application.Common;
@@ -62,16 +63,32 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+// Serilog 로그에 진짜 클라 IP 기록
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor
+                     | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
+});
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<RhythmGame.Infrastructure.Persistence.RhythmGameDbContext>();
+    db.Database.Migrate();   // 시작 시 마이그레이션 자동 적용
+}
+
 app.UseSerilogRequestLogging(); // 요청 1건당 한 줄(메서드·경로·상태·소요시간) 요약 로그
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();              // /openapi/v1.json (스펙 JSON 생성)
-    app.MapScalarApiReference();   // /scalar/v1 (스펙을 UI로 보여줌)
+    
 }
-
-// app.UseHttpsRedirection();   //운영 배포시 다시 켜야됨
+app.MapOpenApi();              // /openapi/v1.json (스펙 JSON 생성)
+app.MapScalarApiReference();   // /scalar/v1 (스펙을 UI로 보여줌)
+// app.UseHttpsRedirection();  // 운영 배포시 다시 켜야됨, caddy(리버스프록시) 사용하니 필요x
 
 app.UseAuthentication();    // 토큰 선 검증
 app.UseAuthorization();     // user auth 통과 여부 결정
