@@ -1,0 +1,49 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=rhythmgame;Username=rhythm;Password=${POSTGRES_PASSWORD}"
+      Redis: "redis:6379"
+      Jwt__Issuer: "${JWT_ISSUER}"
+      Jwt__Audience: "${JWT_AUDIENCE}"
+      Jwt__SecretKey: "${JWT_SECRET}"
+      Jwt__ExpirationMinutes: "60"
+      GoogleAuth__ClientId: "${GOOGLE_CLIENT_ID}"
+      GoogleAuth__ClientSecret: "${GOOGLE_CLIENT_SECRET}"
+    depends_on: [postgres, redis]
+    networks: [appnet]
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rhythmgame
+      POSTGRES_USER: rhythm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [appnet]
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    networks: [appnet]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [api]
+    networks: [appnet]
+
+networks:
+  appnet:
+volumes:
+  pgdata:
+  caddydata:
+  caddyconfig:
