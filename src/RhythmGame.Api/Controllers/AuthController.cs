@@ -1,6 +1,8 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
 using RhythmGame.Application.Auth;
+using RhythmGame.Application.Common;
+using RhythmGame.Domain.Entities;
 
 namespace RhythmGame.Api.Controllers
 {
@@ -15,12 +17,16 @@ namespace RhythmGame.Api.Controllers
         private readonly RegisterUserUseCase _registerUserUseCase;
         private readonly LoginUserUseCase _loginUserUseCase;
         private readonly GoogleLoginUseCase _googleLoginUseCase;
+        private readonly IRateLimiter _rateLimiter;
 
-        public AuthController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GoogleLoginUseCase googleLoginUseCase)
+        private string ClientIp() => HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        public AuthController(RegisterUserUseCase registerUserUseCase, LoginUserUseCase loginUserUseCase, GoogleLoginUseCase googleLoginUseCase, IRateLimiter rateLimiter)
         {
             _registerUserUseCase = registerUserUseCase;
             _loginUserUseCase = loginUserUseCase;
             _googleLoginUseCase = googleLoginUseCase;
+            _rateLimiter = rateLimiter;
         }
 
         [HttpPost("register")]
@@ -29,6 +35,10 @@ namespace RhythmGame.Api.Controllers
             CancellationToken ct
             )
         {
+            // IP당 분당 시도 제한 (브루트포스 방어)
+            if (!await _rateLimiter.TryAcquireAsync($"ratelimit:register:{ClientIp()}", 5, 300))
+                return StatusCode(429, new { error = "회원가입 시도가 너무 많습니다. 잠시 후 다시 시도하세요." });
+
             try
             {
                 var response = await _registerUserUseCase.ExecuteAsync(request, ct);
@@ -47,6 +57,10 @@ namespace RhythmGame.Api.Controllers
             CancellationToken ct
             )
         {
+            // IP당 분당 시도 제한 (브루트포스 방어)
+            if (!await _rateLimiter.TryAcquireAsync($"ratelimit:login:{ClientIp()}", 5, 300))
+                return StatusCode(429, new { error = "로그인 시도가 너무 많습니다. 잠시 후 다시 시도하세요." });
+
             try
             {
                 var response = await _loginUserUseCase.ExecuteAsync(request, ct);

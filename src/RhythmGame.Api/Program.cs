@@ -84,10 +84,10 @@ app.UseSerilogRequestLogging(); // 요청 1건당 한 줄(메서드·경로·상
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    
+    app.MapOpenApi();              // /openapi/v1.json (스펙 JSON 생성)
+    app.MapScalarApiReference();   // /scalar/v1 (스펙을 UI로 보여줌)
 }
-app.MapOpenApi();              // /openapi/v1.json (스펙 JSON 생성)
-app.MapScalarApiReference();   // /scalar/v1 (스펙을 UI로 보여줌)
+
 // app.UseHttpsRedirection();  // 운영 배포시 다시 켜야됨, caddy(리버스프록시) 사용하니 필요x
 
 app.UseAuthentication();    // 토큰 선 검증

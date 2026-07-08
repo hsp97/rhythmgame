@@ -94,12 +94,10 @@ namespace RhythmGame.Api.Controllers
             }
 
             // 분당 10회 요청 limit
-            /*
             if(!await _rateLimiter.TryAcquireAsync($"ratelimit:gacha:{userId}", 10, 60))
             {
                 return StatusCode(429); // too many request
             }
-            */
 
             try
             {
