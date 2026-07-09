@@ -1,3 +1,11 @@
 api.snss.kr {
-    reverse_proxy api:8080
+    # 숨김 경로(.env, .git 등) 스캐너 차단 — API 도달 전 404
+    @hidden path_regexp /\.
+    handle @hidden {
+        respond 404
+    }
+    # 나머지는 API로
+    handle {
+        reverse_proxy api:8080
+    }
 }
