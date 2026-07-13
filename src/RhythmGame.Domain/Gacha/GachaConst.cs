@@ -6,7 +6,7 @@ namespace RhythmGame.Domain.Gacha
     public static class GachaConst
     {
         // 1회 가챠 비용
-        public const int PullCost = 100;
+        public const int PullCost = 20;
 
         // 확률
         public static readonly IReadOnlyDictionary<SongRarity, int> RarityWeights = new Dictionary<SongRarity, int> {

@@ -367,7 +367,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             DurationMs = 180000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 557,
+                            NoteCount = 559,
                             Rarity = 1,
                             Title = "집으로 가는 길(트릭컬 리바이브 ost)"
                         },
@@ -379,7 +379,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             DurationMs = 175000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 1003,
+                            NoteCount = 1034,
                             Rarity = 1,
                             Title = "MAESTRO THEME (TFT OST)"
                         },
@@ -391,9 +391,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             DurationMs = 190000,
                             IsFree = false,
                             IsPlayable = true,
-                            NoteCount = 410,
-                            Rarity = 1,
-                            Title = "Pixel Dance"
+                            NoteCount = 1197,
+                            Rarity = 3,
+                            Title = "Siver Scrapes (LoL OST)"
                         });
                 });
 

@@ -25,7 +25,7 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             builder.Property(s => s.NoteCount).HasColumnName("note_count").IsRequired();
 
-            builder.Property(s => s.ChartHash).HasColumnName("chart_hash").HasMaxLength(64).IsRequired();
+            builder.Property(s => s.ChartHash).HasColumnName("chart_hash").HasMaxLength(64).IsRequired();   // 치트 방지용 (현재는 사용 x, 차후 채보 버전 체크용으로 사용)
 
             builder.Property(s => s.IsFree).HasColumnName("is_free").HasDefaultValue(false);
 
@@ -34,11 +34,11 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
             builder.Property(s => s.IsPlayable).HasColumnName("is_playable").HasDefaultValue(false);
 
 
-            // 시드 데이터 — 곡 15개 (기준 데이터)
+            // 시드 데이터 — 곡 3개 (기준 데이터)
             builder.HasData(
-                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 180000, 557, "hash01", true, SongRarity.R, true),
-                Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 175000, 1003, "hash02", true, SongRarity.R, true),
-                Song.Seed(3, "Pixel Dance", 140, 190000, 410, "hash03", false, SongRarity.R, true)
+                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 180000, 559, "hash01", true, SongRarity.R, true),
+                Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 175000, 1034, "hash02", true, SongRarity.R, true),
+                Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 190000, 1197, "hash03", false, SongRarity.SSR, true)
             );
         }
     }
