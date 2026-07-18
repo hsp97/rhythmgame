@@ -59,6 +59,19 @@ namespace RhythmGame.Application.Gacha
 
                 // 해당 등급에서 랜덤 1곡
                 var songIds = await _gachaRepository.GetSongIdsByRarityAsync(rarity, ct);
+
+                // 빈 등급이면 곡 있는 등급으로 폴백 (rarity도 바꿔서 환불/DTO 일치)
+                if (songIds.Count == 0)
+                {
+                    foreach (var fb in new[] { SongRarity.SSR, SongRarity.SR, SongRarity.R })
+                    {
+                        var alt = await _gachaRepository.GetSongIdsByRarityAsync(fb, ct);
+                        if (alt.Count > 0) { rarity = fb; songIds = alt; break; }
+                    }
+                    if (songIds.Count == 0)
+                        throw new GachaPoolEmptyException();
+                }
+
                 var songId = _roller.PickSongId(songIds);
 
                 // 보유 여부 체크

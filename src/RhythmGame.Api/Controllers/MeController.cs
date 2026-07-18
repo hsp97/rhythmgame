@@ -117,6 +117,10 @@ namespace RhythmGame.Api.Controllers
             {
                 return Conflict();   // 409 — 동시 중복 요청. 클라가 재시도하면 멱등 캐시(상단)로 200
             }
+            catch (GachaPoolEmptyException)
+            {
+                return StatusCode(422, new { error = "가챠 가능한 곡이 없습니다." });  // 처리된 응답 → 클라 안 멈춤
+            }
         }
 
         public record PityExchangeRequest(int SongId);  // 천장 조회 request

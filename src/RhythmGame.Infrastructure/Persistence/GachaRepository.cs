@@ -31,7 +31,7 @@ namespace RhythmGame.Infrastructure.Persistence
         public async Task<IReadOnlyList<int>> GetSongIdsByRarityAsync(SongRarity rarity, CancellationToken ct = default)
         {
             return await _db.Songs
-                        .Where(s => s.Rarity == rarity)
+                        .Where(s => s.Rarity == rarity && !s.IsFree && s.IsPlayable)
                         .Select(s => s.Id)
                         .ToListAsync(ct);
         }
