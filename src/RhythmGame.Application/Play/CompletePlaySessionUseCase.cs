@@ -46,6 +46,7 @@ namespace RhythmGame.Application.Play
                 int good,
                 int miss,
                 int maxCombo,
+                int keyMode,
                 CancellationToken ct = default
             )
         {
@@ -68,8 +69,11 @@ namespace RhythmGame.Application.Play
 
             var song = await _songRepository.GetByIdAsync(session.SongId, ct) ?? throw new SongNotFoundException(session.SongId);
 
+            // 모드별 기대 노트 수
+            int expectedNoteCount = keyMode == 4 ? song.NoteCount4 : song.NoteCount;
+
             // 검증
-            var validation = _validator.Validate(perfect, great, good, miss, maxCombo, song.NoteCount);
+            var validation = _validator.Validate(perfect, great, good, miss, maxCombo, expectedNoteCount);
             if (!validation.IsValid)
             {
                 var detail = JsonSerializer.Serialize(new {
@@ -78,7 +82,7 @@ namespace RhythmGame.Application.Play
                     good = good,
                     miss = miss,
                     maxCombo = maxCombo,
-                    expectedNoteCount = song.NoteCount,
+                    expectedNoteCount = expectedNoteCount,
                     songId = song.Id
                 });
 
@@ -91,7 +95,7 @@ namespace RhythmGame.Application.Play
             }
 
             // 점수 보상 계산
-            var eval = _evaluator.Evaluate(perfect, great, good, miss, song.NoteCount);
+            var eval = _evaluator.Evaluate(perfect, great, good, miss, expectedNoteCount);
 
             var wallet = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("지갑 없음");
 

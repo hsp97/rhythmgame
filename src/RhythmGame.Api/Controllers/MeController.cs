@@ -221,7 +221,7 @@ namespace RhythmGame.Api.Controllers
         }
 
         // 플레이 완료
-        public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo);
+        public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo, int KeyMode);
 
         [HttpPost("play/complete")]
         public async Task<ActionResult<PlayCompleteResponse>> PlayComplete(
@@ -235,7 +235,7 @@ namespace RhythmGame.Api.Controllers
 
             try
             {
-                var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo, ct);
+                var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo,body.KeyMode, ct);
                 return Ok(result);
             }
             catch (PlaySessionNotFoundException)

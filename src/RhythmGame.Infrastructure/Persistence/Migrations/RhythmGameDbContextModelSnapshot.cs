@@ -344,6 +344,12 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("note_count");
 
+                    b.Property<int>("NoteCount4")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("note_count_4");
+
                     b.Property<int>("Rarity")
                         .HasColumnType("integer")
                         .HasColumnName("rarity");
@@ -368,6 +374,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsFree = true,
                             IsPlayable = true,
                             NoteCount = 559,
+                            NoteCount4 = 0,
                             Rarity = 1,
                             Title = "집으로 가는 길(트릭컬 리바이브 ost)"
                         },
@@ -380,6 +387,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsFree = true,
                             IsPlayable = true,
                             NoteCount = 1034,
+                            NoteCount4 = 0,
                             Rarity = 1,
                             Title = "MAESTRO THEME (TFT OST)"
                         },
@@ -392,6 +400,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsFree = false,
                             IsPlayable = true,
                             NoteCount = 1197,
+                            NoteCount4 = 0,
                             Rarity = 3,
                             Title = "Siver Scrapes (LoL OST)"
                         });
