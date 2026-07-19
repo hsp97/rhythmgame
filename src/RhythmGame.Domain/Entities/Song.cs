@@ -26,8 +26,9 @@ namespace RhythmGame.Domain.Entities
         // 재생 길이
         public int DurationMs { get; private set; }
 
-        // 노트 수
+        // 노트 수 6키 4키
         public int NoteCount {  get; private set; }
+        public int NoteCount4 { get; private set; }
 
         // 무결성 검증용 해시
         public string ChartHash { get; private set; } = string.Empty;
@@ -51,7 +52,8 @@ namespace RhythmGame.Domain.Entities
             string chartHash,
             bool isFree,
             SongRarity rarity,
-            bool isPlayable
+            bool isPlayable,
+            int noteCount4 = 0
             )
         {
             if (string.IsNullOrWhiteSpace(title))
@@ -66,7 +68,8 @@ namespace RhythmGame.Domain.Entities
                 ChartHash = chartHash,
                 IsFree = isFree,
                 Rarity = rarity,
-                IsPlayable = isPlayable
+                IsPlayable = isPlayable,
+                NoteCount4 = noteCount4
             };
         }
 
@@ -79,7 +82,8 @@ namespace RhythmGame.Domain.Entities
             string chartHash,
             bool isFree,
             SongRarity rarity,
-            bool isPlayable
+            bool isPlayable,
+            int noteCount4 = 0
             )
         {
             return new Song
@@ -92,7 +96,8 @@ namespace RhythmGame.Domain.Entities
                 ChartHash = chartHash,
                 IsFree = isFree,
                 Rarity = rarity,
-                IsPlayable = isPlayable
+                IsPlayable = isPlayable,
+                NoteCount4 = noteCount4
             };
         }
 

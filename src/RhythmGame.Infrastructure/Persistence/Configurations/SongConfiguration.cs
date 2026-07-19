@@ -33,6 +33,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             builder.Property(s => s.IsPlayable).HasColumnName("is_playable").HasDefaultValue(false);
 
+            builder.Property(s => s.NoteCount4).HasColumnName("note_count_4").HasDefaultValue(0);
+
 
             // 시드 데이터 — 곡 3개 (기준 데이터)
             builder.HasData(
