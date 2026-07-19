@@ -403,6 +403,19 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             NoteCount4 = 0,
                             Rarity = 3,
                             Title = "Siver Scrapes (LoL OST)"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Bpm = 158m,
+                            ChartHash = "hash04",
+                            DurationMs = 200000,
+                            IsFree = false,
+                            IsPlayable = true,
+                            NoteCount = 1788,
+                            NoteCount4 = 0,
+                            Rarity = 3,
+                            Title = "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)"
                         });
                 });
 

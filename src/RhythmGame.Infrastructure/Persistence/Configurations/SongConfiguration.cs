@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using RhythmGame.Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 
 namespace RhythmGame.Infrastructure.Persistence.Configurations
@@ -40,7 +41,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
             builder.HasData(
                 Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 180000, 559, "hash01", true, SongRarity.R, true),
                 Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 175000, 1034, "hash02", true, SongRarity.R, true),
-                Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 190000, 1197, "hash03", false, SongRarity.SSR, true)
+                Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 190000, 1197, "hash03", false, SongRarity.SSR, true),
+                Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 200000, 1788, "hash04", false, SongRarity.SSR, true, 0)
             );
         }
     }

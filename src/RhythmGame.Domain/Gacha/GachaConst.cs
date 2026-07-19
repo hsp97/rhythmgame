@@ -10,9 +10,9 @@ namespace RhythmGame.Domain.Gacha
 
         // 확률
         public static readonly IReadOnlyDictionary<SongRarity, int> RarityWeights = new Dictionary<SongRarity, int> {
-            { SongRarity.R, 70},
-            { SongRarity.SR, 25},
-            { SongRarity.SSR, 5},
+            { SongRarity.R, 50},
+            { SongRarity.SR, 30},
+            { SongRarity.SSR, 20},
         };
 
         /// 환불 코인
