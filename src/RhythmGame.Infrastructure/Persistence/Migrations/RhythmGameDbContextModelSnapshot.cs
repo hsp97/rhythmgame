@@ -416,6 +416,19 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             NoteCount4 = 0,
                             Rarity = 3,
                             Title = "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Bpm = 88m,
+                            ChartHash = "hash05",
+                            DurationMs = 180000,
+                            IsFree = true,
+                            IsPlayable = true,
+                            NoteCount = 496,
+                            NoteCount4 = 496,
+                            Rarity = 1,
+                            Title = "Eternal Dreamer (트릭컬 리바이브 ost)"
                         });
                 });
 
