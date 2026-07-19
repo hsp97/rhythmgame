@@ -13,7 +13,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
             migrationBuilder.AddColumn<int>(
                 name: "note_count_4",
                 table: "songs",
-                type: "integer");
+                type: "integer",
+                nullable: false,
+                defaultValue: 0);
         }
 
         /// <inheritdoc />
