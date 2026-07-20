@@ -1,7 +1,14 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   api:
     build: .
     restart: unless-stopped
+    logging: *default-logging
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=rhythmgame;Username=rhythm;Password=${POSTGRES_PASSWORD}"
@@ -18,6 +25,7 @@ services:
   postgres:
     image: postgres:16
     restart: unless-stopped
+    logging: *default-logging
     environment:
       POSTGRES_DB: rhythmgame
       POSTGRES_USER: rhythm
@@ -28,11 +36,13 @@ services:
   redis:
     image: redis:7
     restart: unless-stopped
+    logging: *default-logging
     networks: [appnet]
 
   caddy:
     image: caddy:2
     restart: unless-stopped
+    logging: *default-logging
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
