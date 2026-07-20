@@ -5,12 +5,13 @@
     public interface IRankingService
     {
         // 점수 갱신
-        Task UpdateScoreAsync(int songId, long userId, int score);
+        Task UpdateScoreAsync(int songId, int keyMode, long userId, int score);
 
         // 상위 count 이름
-        Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int count);
+        Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int keyMode, int count);
 
         // 유저 등수
-        Task<RankingEntry?> GetUserRankAsync(int songId, long userId);
+        Task<RankingEntry?> GetUserRankAsync(int songId, int keyMode, long userId);
+
     }
 }

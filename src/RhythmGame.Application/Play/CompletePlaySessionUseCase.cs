@@ -147,7 +147,7 @@ namespace RhythmGame.Application.Play
             // 랭킹 캐시 업데이트
             try
             {
-                await _rankingService.UpdateScoreAsync(song.Id, userId, eval.ScoreValue);
+                await _rankingService.UpdateScoreAsync(song.Id, keyMode, userId, eval.ScoreValue);
             }
             catch
             {

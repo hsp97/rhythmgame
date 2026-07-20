@@ -429,6 +429,19 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             NoteCount4 = 496,
                             Rarity = 1,
                             Title = "Eternal Dreamer (트릭컬 리바이브 ost)"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Bpm = 70m,
+                            ChartHash = "hash06",
+                            DurationMs = 240000,
+                            IsFree = false,
+                            IsPlayable = true,
+                            NoteCount = 545,
+                            NoteCount4 = 549,
+                            Rarity = 2,
+                            Title = "실비아 테마극장(트릭컬 리바이브 ost)"
                         });
                 });
 

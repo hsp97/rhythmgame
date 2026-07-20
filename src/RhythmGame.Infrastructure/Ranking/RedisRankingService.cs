@@ -12,17 +12,19 @@ namespace RhythmGame.Infrastructure.Ranking
             _redis = redis;
         }
 
-        // 곡별 ZEST 키: rank:song:{songId}
-        private static string Key(int songId)
+        // 곡별 ZEST 키: rank:song:{songId}:{keyMode}
+        private static string Key(int songId, int keyMode)
         {
-            return $"rank:song:{songId}";
+            return $"rank:song:{songId}:{keyMode}";
         }
 
+
         // 상위 데이터
-        public async Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int count)
+        public async Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int keyMode, int count)
         {
             var db = _redis.GetDatabase();
-            var entries = await db.SortedSetRangeByRankWithScoresAsync(Key(songId),0,count-1,Order.Descending);
+            var entries = await db.SortedSetRangeByRankWithScoresAsync(Key(songId, keyMode), 0, count - 1, Order.Descending);
+
 
             var result = new List<RankingEntry>();
             for (int i = 0; i < entries.Length; i++) 
@@ -34,10 +36,10 @@ namespace RhythmGame.Infrastructure.Ranking
         }
 
         // 유저 랭크
-        public async Task<RankingEntry?> GetUserRankAsync(int songId, long userId)
+        public async Task<RankingEntry?> GetUserRankAsync(int songId, int keyMode, long userId)
         {
             var db = _redis.GetDatabase();
-            var key = Key(songId);
+            var key = Key(songId, keyMode);
 
             long? rank = await db.SortedSetRankAsync(key, userId, Order.Descending);
             if(rank == null)
@@ -50,10 +52,10 @@ namespace RhythmGame.Infrastructure.Ranking
         }
 
         // 스코어 업데이트
-        public async Task UpdateScoreAsync(int songId, long userId, int score)
+        public async Task UpdateScoreAsync(int songId, int keyMode, long userId, int score)
         {
             var db = _redis.GetDatabase();
-            await db.SortedSetAddAsync(Key(songId), userId, score, SortedSetWhen.GreaterThan);
+            await db.SortedSetAddAsync(Key(songId, keyMode), userId, score, SortedSetWhen.GreaterThan);
         }
     }
 }
