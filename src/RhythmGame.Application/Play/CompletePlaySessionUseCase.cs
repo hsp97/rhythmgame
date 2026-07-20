@@ -4,6 +4,7 @@ using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Entities;
 using RhythmGame.Domain.Play;
+using System.ComponentModel;
 using System.Text.Json;
 
 namespace RhythmGame.Application.Play
@@ -92,6 +93,26 @@ namespace RhythmGame.Application.Play
                 await _uow.SaveChangesAsync(ct);
 
                 throw new CheatDetectedException(validation.Reason ?? "unknown");
+            }
+
+            // 시간 개연성 체크
+            var elapsed = DateTime.UtcNow - session.StartedAt;
+            double minPlaySec = song.DurationMs / 1000.0 * 0.8; // 곡 길이의 80%
+
+            // 세션 시작 시간이 현저하게 낮은 경우 체크
+            if(elapsed.TotalSeconds < minPlaySec)
+            {
+                var detail = JsonSerializer.Serialize(new
+                {
+                    elapsed = elapsed.TotalSeconds,
+                    minPlaySec = minPlaySec,
+                    durationMs = song.DurationMs,
+                    songId = song.Id
+                });
+
+                _playRepository.AddSuspiciousLog(SuspiciousLog.Create(userId, "너무 많은 성공 시도", detail));
+                await _uow.SaveChangesAsync(ct);
+                throw new CheatDetectedException("너무 많은 성공 시도");
             }
 
             // 점수 보상 계산

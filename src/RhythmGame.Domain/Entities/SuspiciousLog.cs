@@ -18,7 +18,7 @@
             {
                 UserId = userId,
                 Reason = reason,
-                Detail = string.IsNullOrWhiteSpace(detail) ? detail : "{}",
+                Detail = string.IsNullOrWhiteSpace(detail) ? "{}" : detail,
                 CreatedAt = DateTime.UtcNow
             };
         }
