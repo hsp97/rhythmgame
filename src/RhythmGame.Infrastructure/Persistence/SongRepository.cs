@@ -20,7 +20,10 @@ namespace RhythmGame.Infrastructure.Persistence
         // try / catch 있을 때도 생략하면 안됨 (예외/정리가 호출자에게 미뤄짐)
         public async Task<IReadOnlyList<Song>> GetAllAsync(CancellationToken ct = default)
         {
-            return await _db.Songs.OrderBy(s => s.Id).ToListAsync(ct);
+            return await _db.Songs
+                .OrderBy(s => s.Rarity)
+                .ThenBy(s => s.Title)
+                .ToListAsync(ct);
         }
 
         public async Task<bool> ExistsAsync(int songId, CancellationToken ct = default)
