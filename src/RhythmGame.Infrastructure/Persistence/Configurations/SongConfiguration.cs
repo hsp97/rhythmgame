@@ -39,12 +39,12 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             // 시드 데이터 — 곡 3개 (기준 데이터)
             builder.HasData(
-                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 180000, 559, "hash01", true, SongRarity.R, true),
-                Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 175000, 1034, "hash02", true, SongRarity.R, true),
-                Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 190000, 1197, "hash03", false, SongRarity.SSR, true),
-                Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 200000, 1788, "hash04", false, SongRarity.SSR, true, 0),
-                Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 88, 180000, 496, "hash05", true, SongRarity.R, true, 496),
-                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 240000, 545, "hash06", false, SongRarity.SR, true, 549)
+                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 128000, 559, "hash01", true, SongRarity.R, true),
+                Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 153000, 1034, "hash02", true, SongRarity.R, true),
+                Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 186000, 1197, "hash03", false, SongRarity.SSR, true),
+                Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 183000, 1788, "hash04", false, SongRarity.SSR, true, 0),
+                Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 88, 108000, 496, "hash05", true, SongRarity.R, true, 496),
+                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 208000, 545, "hash06", false, SongRarity.SR, true, 549)
             );
         }
     }
