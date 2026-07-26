@@ -122,3 +122,4 @@ dotnet run --project tests/RhythmGame.LoadTests -c Release
 AWS EC2 + Docker Compose(api/postgres/redis/caddy). Caddy 자동 HTTPS, 시크릿은 `.env` 주입.
 무중단 갱신: `git pull && docker compose up -d --build api` (postgres/redis 볼륨 유지 → 데이터 보존).
 도커 로그는 `json-file` max-size/max-file 로테이션으로 디스크 폭주 방지.
+![CI](https://github.com/hsp97/rhythmgame/actions/workflows/ci.yml/badge.svg)
