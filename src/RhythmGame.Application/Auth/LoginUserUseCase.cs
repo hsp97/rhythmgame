@@ -27,6 +27,11 @@ namespace RhythmGame.Application.Auth
                 throw new InvalidCredentialsException();
             }
 
+            if (string.IsNullOrEmpty(user.PasswordHash))
+            {
+                throw new InvalidCredentialsException();
+            }
+
             if (!_passwordHasher.Verify(request.Password, user.PasswordHash)){
                 throw new InvalidCredentialsException();
             }
