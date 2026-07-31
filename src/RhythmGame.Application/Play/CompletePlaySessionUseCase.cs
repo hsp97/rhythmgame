@@ -95,9 +95,13 @@ namespace RhythmGame.Application.Play
                 throw new CheatDetectedException(validation.Reason ?? "unknown");
             }
 
-            // 시간 개연성 체크
+            // 시간 개연성 체크 — 곡을 실제로 끝까지 플레이했다면 최소 이만큼은 걸린다.
+            // 계수를 0.5로 둔 이유: 채보가 음원보다 일찍 끝나는 곡이 있어 0.8은 정상 플레이를 오탐한다.
+            // 값싼 1차 필터일 뿐이고, 정밀 방어는 입력 타임라인 재판정(chart_hash)의 몫.
+            const double MinPlayRatio = 0.7;
+
             var elapsed = DateTime.UtcNow - session.StartedAt;
-            double minPlaySec = song.DurationMs / 1000.0 * 0.8; // 곡 길이의 80%
+            double minPlaySec = song.DurationMs / 1000.0 * MinPlayRatio;    // 곡 길이의 70%
 
             // 세션 시작 시간이 현저하게 낮은 경우 체크
             if(elapsed.TotalSeconds < minPlaySec)
@@ -107,12 +111,14 @@ namespace RhythmGame.Application.Play
                     elapsed = elapsed.TotalSeconds,
                     minPlaySec = minPlaySec,
                     durationMs = song.DurationMs,
+                    keyMode = keyMode,
                     songId = song.Id
                 });
 
-                _playRepository.AddSuspiciousLog(SuspiciousLog.Create(userId, "너무 많은 성공 시도", detail));
+                // reason은 집계·알림에 쓰는 기계용 키라 다른 코드(summary_mismatch 등)와 같이 영문으로 고정
+                _playRepository.AddSuspiciousLog(SuspiciousLog.Create(userId, "too_fast_complete", detail));
                 await _uow.SaveChangesAsync(ct);
-                throw new CheatDetectedException("너무 많은 성공 시도");
+                throw new CheatDetectedException("too_fast_complete");
             }
 
             // 점수 보상 계산
@@ -124,7 +130,7 @@ namespace RhythmGame.Application.Play
             await using var tx = await _uow.BeginTransactionAsync(ct);
             try
             {
-                var score = Score.Create(userId, song.Id, eval.ScoreValue, perfect, great, good, miss, maxCombo);
+                var score = Score.Create(userId, song.Id, eval.ScoreValue, perfect, great, good, miss, maxCombo, keyMode);
                 _playRepository.AddScore(score);
 
                 if (eval.RewardCoin > 0) 

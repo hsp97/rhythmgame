@@ -44,7 +44,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 // Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 186000, 1197, "hash03", false, SongRarity.SSR, true),
                 Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 183000, 1788, "hash04", false, SongRarity.SSR, true, 0),
                 Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 88, 108000, 496, "hash05", true, SongRarity.R, true, 496),
-                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 208000, 545, "hash06", false, SongRarity.R, true, 549)
+                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 208000, 545, "hash06", false, SongRarity.R, true, 549),
+                Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 128, 75000, 558, "hash07", false, SongRarity.SR, true, 530)
             );
         }
     }
