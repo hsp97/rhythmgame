@@ -269,6 +269,12 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("great");
 
+                    b.Property<int>("KeyMode")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(6)
+                        .HasColumnName("key_mode");
+
                     b.Property<int>("MaxCombo")
                         .HasColumnType("integer")
                         .HasColumnName("max_combo");
@@ -297,9 +303,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.HasIndex("SongId", "ScoreValue")
-                        .IsDescending(false, true)
-                        .HasDatabaseName("idx_song_score");
+                    b.HasIndex("SongId", "KeyMode", "ScoreValue")
+                        .IsDescending(false, false, true)
+                        .HasDatabaseName("idx_song_keymode_score");
 
                     b.ToTable("scores", (string)null);
                 });
@@ -370,7 +376,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Id = 1,
                             Bpm = 120m,
                             ChartHash = "hash01",
-                            DurationMs = 180000,
+                            DurationMs = 128000,
                             IsFree = true,
                             IsPlayable = true,
                             NoteCount = 559,
@@ -380,36 +386,10 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         },
                         new
                         {
-                            Id = 2,
-                            Bpm = 110m,
-                            ChartHash = "hash02",
-                            DurationMs = 175000,
-                            IsFree = true,
-                            IsPlayable = true,
-                            NoteCount = 1034,
-                            NoteCount4 = 0,
-                            Rarity = 1,
-                            Title = "MAESTRO THEME (TFT OST)"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Bpm = 140m,
-                            ChartHash = "hash03",
-                            DurationMs = 190000,
-                            IsFree = false,
-                            IsPlayable = true,
-                            NoteCount = 1197,
-                            NoteCount4 = 0,
-                            Rarity = 3,
-                            Title = "Siver Scrapes (LoL OST)"
-                        },
-                        new
-                        {
                             Id = 4,
                             Bpm = 158m,
                             ChartHash = "hash04",
-                            DurationMs = 200000,
+                            DurationMs = 183000,
                             IsFree = false,
                             IsPlayable = true,
                             NoteCount = 1788,
@@ -422,7 +402,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Id = 5,
                             Bpm = 88m,
                             ChartHash = "hash05",
-                            DurationMs = 180000,
+                            DurationMs = 108000,
                             IsFree = true,
                             IsPlayable = true,
                             NoteCount = 496,
@@ -435,13 +415,26 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Id = 6,
                             Bpm = 70m,
                             ChartHash = "hash06",
-                            DurationMs = 240000,
+                            DurationMs = 208000,
                             IsFree = false,
                             IsPlayable = true,
                             NoteCount = 545,
                             NoteCount4 = 549,
-                            Rarity = 2,
+                            Rarity = 1,
                             Title = "실비아 테마극장(트릭컬 리바이브 ost)"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Bpm = 128m,
+                            ChartHash = "hash07",
+                            DurationMs = 75000,
+                            IsFree = false,
+                            IsPlayable = true,
+                            NoteCount = 558,
+                            NoteCount4 = 530,
+                            Rarity = 2,
+                            Title = "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)"
                         });
                 });
 
