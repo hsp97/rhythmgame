@@ -12,9 +12,12 @@
         public int Miss { get; private set; }
         public int MaxCombo { get; private set; }
 
-        // 플레이한 키모드 (4 / 6). 노트 수가 달라 최고점이 다르므로 랭킹은 키모드별로 분리된다.
+        // 플레이한 키모드 (4 / 6). 노트 수가 달라 최고점이 다르므로 랭킹은 키모드별로 분리
         public int KeyMode { get; private set; }
         public DateTime CreatedAt { get; private set; }
+
+        // 플레이한 난이도
+        public SongDifficulty Difficulty { get; private set; }
 
         private Score() { }
 
@@ -27,7 +30,8 @@
             int good,
             int miss,
             int maxCombo,
-            int keyMode
+            int keyMode,
+            SongDifficulty difficulty
             )
         {
             return new Score
@@ -41,6 +45,7 @@
                 Miss = miss,
                 MaxCombo = maxCombo,
                 KeyMode = keyMode,
+                Difficulty = difficulty,
                 CreatedAt = DateTime.UtcNow
             };
         }

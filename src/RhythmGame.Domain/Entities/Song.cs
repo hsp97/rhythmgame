@@ -26,13 +26,6 @@ namespace RhythmGame.Domain.Entities
         // 재생 길이
         public int DurationMs { get; private set; }
 
-        // 노트 수 6키 4키
-        public int NoteCount {  get; private set; }
-        public int NoteCount4 { get; private set; }
-
-        // 무결성 검증용 해시
-        public string ChartHash { get; private set; } = string.Empty;
-
         // 무료곡 여부
         public bool IsFree { get; private set; }
 
@@ -42,18 +35,21 @@ namespace RhythmGame.Domain.Entities
         // 실제 플레이 가능한 악보가 있는지
         public bool IsPlayable{ get; private set; }
 
+        // 이 곡에 딸린 채보들. 키모드 × 난이도 조합마다 한 장.
+        // 노트 수와 해시는 곡이 아니라 채보에 붙는다.
+        // setter가 없으므로 EF가 규칙에 따라 _charts 백킹 필드로 채운다.
+        private readonly List<SongChart> _charts = new();
+        public IReadOnlyCollection<SongChart> Charts => _charts;
+
         private Song() { }
 
         public static Song Create(
             string title,
             decimal bpm,
             int durationMs,
-            int noteCount,
-            string chartHash,
             bool isFree,
             SongRarity rarity,
-            bool isPlayable,
-            int noteCount4 = 0
+            bool isPlayable
             )
         {
             if (string.IsNullOrWhiteSpace(title))
@@ -64,12 +60,9 @@ namespace RhythmGame.Domain.Entities
                 Title = title,
                 Bpm = bpm,
                 DurationMs = durationMs,
-                NoteCount = noteCount,
-                ChartHash = chartHash,
                 IsFree = isFree,
                 Rarity = rarity,
-                IsPlayable = isPlayable,
-                NoteCount4 = noteCount4
+                IsPlayable = isPlayable
             };
         }
 
@@ -78,12 +71,9 @@ namespace RhythmGame.Domain.Entities
             string title,
             decimal bpm,
             int durationMs,
-            int noteCount,
-            string chartHash,
             bool isFree,
             SongRarity rarity,
-            bool isPlayable,
-            int noteCount4 = 0
+            bool isPlayable
             )
         {
             return new Song
@@ -92,14 +82,17 @@ namespace RhythmGame.Domain.Entities
                 Title = title,
                 Bpm = bpm,
                 DurationMs = durationMs,
-                NoteCount = noteCount,
-                ChartHash = chartHash,
                 IsFree = isFree,
                 Rarity = rarity,
-                IsPlayable = isPlayable,
-                NoteCount4 = noteCount4
+                IsPlayable = isPlayable
             };
         }
 
+        // 해당 키모드·난이도의 채보. 없으면 null (그 조합은 아직 만들지 않은 것).
+        // 이미 로드된 컬렉션을 뒤지므로 리포지토리에서 Include(s => s.Charts)가 필수다.
+        public SongChart? FindChart(int keyMode, SongDifficulty difficulty)
+        {
+            return _charts.FirstOrDefault(c => c.KeyMode == keyMode && c.Difficulty == difficulty);
+        }
     }
 }
