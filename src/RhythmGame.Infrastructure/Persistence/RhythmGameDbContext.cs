@@ -15,6 +15,7 @@ namespace RhythmGame.Infrastructure.Persistence
         public DbSet<User> Users => Set<User>();
 
         public DbSet<Song> Songs => Set<Song>();
+        public DbSet<SongChart> SongCharts => Set<SongChart>();
         public DbSet<Wallet> Wallets => Set<Wallet>();
         public DbSet<Inventory> Inventory => Set<Inventory>();
         public DbSet<GachaPull> GachaPulls => Set<GachaPull>();

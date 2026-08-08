@@ -186,7 +186,8 @@ namespace RhythmGame.Api.Controllers
         }
 
         // 플레이 시작
-        public record PlayStartRequest(int SongId);
+        public record PlayStartRequest(int SongId, int? KeyMode, string? Difficulty);
+
 
         [HttpPost("play/start")]
         public async Task<ActionResult<PlayStartResponse>> PlayStart(
@@ -198,14 +199,31 @@ namespace RhythmGame.Api.Controllers
                 return Unauthorized();
             }
 
+            var keyMode = body.KeyMode ?? 6;
+            if (keyMode != 4 && keyMode != 6)
+            {
+                return BadRequest("keyMode는 4 또는 6");
+            }
+
+            if (!Enum.TryParse<SongDifficulty>(body.Difficulty ?? "Normal", ignoreCase: true, out var difficulty)
+                || !Enum.IsDefined(difficulty))
+            {
+                return BadRequest("difficulty는 Easy, Normal, Hard 중 하나");
+            }
+
             try
             {
-                var result = await _startPlaySessionUseCase.ExecuteAsync(userId, body.SongId, ct);
+                var result = await _startPlaySessionUseCase.ExecuteAsync(userId, body.SongId, keyMode, difficulty, ct);
                 return Ok(result);
             }
             catch(SongNotFoundException)
             {
                 // 404 곡 없음
+                return NotFound();
+            }
+            catch (SongChartNotFoundException)
+            {
+                // 404 해당 키모드, 난이도의 채보 없음
                 return NotFound();
             }
             catch (SongNotPlayableException)
@@ -221,7 +239,9 @@ namespace RhythmGame.Api.Controllers
         }
 
         // 플레이 완료
-        public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo, int KeyMode);
+        // KeyMode는 세션에 박혀 있으므로 더 이상 받지 않는다.
+        // 구 클라가 계속 보내도 STJ가 알 수 없는 멤버를 무시하므로 깨지지 않는다.
+        public record PlayCompleteRequest(Guid SessionToken, int Perfect, int Great, int Good, int Miss, int MaxCombo);
 
         [HttpPost("play/complete")]
         public async Task<ActionResult<PlayCompleteResponse>> PlayComplete(
@@ -235,7 +255,7 @@ namespace RhythmGame.Api.Controllers
 
             try
             {
-                var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo,body.KeyMode, ct);
+                var result = await _completePlaySessionUseCase.ExecuteAsync(userId, body.SessionToken, body.Perfect, body.Great, body.Good, body.Miss, body.MaxCombo, ct);
                 return Ok(result);
             }
             catch (PlaySessionNotFoundException)
@@ -255,6 +275,10 @@ namespace RhythmGame.Api.Controllers
                 return Conflict();  // 동시 충돌
             }
             catch (SongNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (SongChartNotFoundException)
             {
                 return NotFound();
             }

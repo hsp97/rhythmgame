@@ -16,6 +16,10 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             builder.Property(p => p.UserId).HasColumnName("user_id");
             builder.Property(p => p.SongId).HasColumnName("song_id");
+
+            builder.Property(p => p.KeyMode).HasColumnName("key_mode").HasDefaultValue(6);
+            builder.Property(p => p.Difficulty).HasColumnName("difficulty").HasConversion<int>().HasDefaultValue(SongDifficulty.Normal);
+
             builder.Property(p => p.SessionToken).HasColumnName("session_token");
             builder.Property(p => p.RewardClaimed).HasColumnName("reward_claimed");
 

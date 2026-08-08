@@ -47,7 +47,6 @@ namespace RhythmGame.Application.Play
                 int good,
                 int miss,
                 int maxCombo,
-                int keyMode,
                 CancellationToken ct = default
             )
         {
@@ -70,8 +69,11 @@ namespace RhythmGame.Application.Play
 
             var song = await _songRepository.GetByIdAsync(session.SongId, ct) ?? throw new SongNotFoundException(session.SongId);
 
-            // 모드별 기대 노트 수
-            int expectedNoteCount = keyMode == 4 ? song.NoteCount4 : song.NoteCount;
+            // 기대 노트 수는 세션에 박힌 (키모드, 난이도) 채보에서 가져온다.
+            var chart = song.FindChart(session.KeyMode, session.Difficulty)
+                ?? throw new SongChartNotFoundException(song.Id, session.KeyMode, session.Difficulty);
+
+            int expectedNoteCount = chart.NoteCount;
 
             // 검증
             var validation = _validator.Validate(perfect, great, good, miss, maxCombo, expectedNoteCount);
@@ -84,6 +86,8 @@ namespace RhythmGame.Application.Play
                     miss = miss,
                     maxCombo = maxCombo,
                     expectedNoteCount = expectedNoteCount,
+                    keyMode = session.KeyMode,
+                    difficulty = session.Difficulty.ToString(),
                     songId = song.Id
                 });
 
@@ -95,9 +99,8 @@ namespace RhythmGame.Application.Play
                 throw new CheatDetectedException(validation.Reason ?? "unknown");
             }
 
-            // 시간 개연성 체크 — 곡을 실제로 끝까지 플레이했다면 최소 이만큼은 걸린다.
-            // 계수를 0.5로 둔 이유: 채보가 음원보다 일찍 끝나는 곡이 있어 0.8은 정상 플레이를 오탐한다.
-            // 값싼 1차 필터일 뿐이고, 정밀 방어는 입력 타임라인 재판정(chart_hash)의 몫.
+            // 시간 개연성 체크
+            // 정밀 체크는 입력 타임라인 재판정(chart_hash) 해야됨
             const double MinPlayRatio = 0.7;
 
             var elapsed = DateTime.UtcNow - session.StartedAt;
@@ -111,7 +114,8 @@ namespace RhythmGame.Application.Play
                     elapsed = elapsed.TotalSeconds,
                     minPlaySec = minPlaySec,
                     durationMs = song.DurationMs,
-                    keyMode = keyMode,
+                    keyMode = session.KeyMode,
+                    difficulty = session.Difficulty.ToString(),
                     songId = song.Id
                 });
 
@@ -130,7 +134,7 @@ namespace RhythmGame.Application.Play
             await using var tx = await _uow.BeginTransactionAsync(ct);
             try
             {
-                var score = Score.Create(userId, song.Id, eval.ScoreValue, perfect, great, good, miss, maxCombo, keyMode);
+                var score = Score.Create(userId, song.Id, eval.ScoreValue, perfect, great, good, miss, maxCombo, session.KeyMode, session.Difficulty);
                 _playRepository.AddScore(score);
 
                 if (eval.RewardCoin > 0) 
@@ -153,7 +157,7 @@ namespace RhythmGame.Application.Play
             // 랭킹 캐시 업데이트
             try
             {
-                await _rankingService.UpdateScoreAsync(song.Id, keyMode, userId, eval.ScoreValue);
+                await _rankingService.UpdateScoreAsync(song.Id, session.KeyMode, userId, eval.ScoreValue);
             }
             catch
             {

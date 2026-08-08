@@ -24,11 +24,17 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
             builder.Property(s => s.KeyMode).HasColumnName("key_mode").HasDefaultValue(6);
             builder.Property(s => s.CreatedAt).HasColumnName("created_at");
 
-            // 랭킹용 인덱스: (SongId 오름차순, ScoreValue 내림차순)
-            // Redis ZSET이 유실돼도 이 인덱스로 키모드별 리더보드를 그대로 재구축
-            builder.HasIndex(s => new { s.SongId, s.KeyMode, s.ScoreValue })
-                   .HasDatabaseName("idx_song_keymode_score")
-                   .IsDescending(false, false, true);
+            // 난이도 도입 이전 기록은 전부 Normal(=2)로. 기본값이 그 역할을 한다.
+            builder.Property(s => s.Difficulty).
+                HasColumnName("difficulty").
+                HasConversion<int>().
+                HasDefaultValue(SongDifficulty.Normal);
+
+            // 랭킹용 인덱스: (SongId, KeyMode, Difficulty 오름차순, ScoreValue 내림차순)
+            // Redis ZSET이 유실돼도 이 인덱스로 키모드,난이도별 리더보드를 그대로 재구축
+            builder.HasIndex(s => new { s.SongId, s.KeyMode, s.Difficulty, s.ScoreValue })
+                   .HasDatabaseName("idx_song_keymode_difficulty_score")
+                   .IsDescending(false, false, false, true);
 
             builder.HasOne<User>().WithMany().HasForeignKey(s => s.UserId);
             builder.HasOne<Song>().WithMany().HasForeignKey(s => s.SongId);

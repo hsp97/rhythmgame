@@ -21,6 +21,7 @@ namespace RhythmGame.Infrastructure.Persistence
         public async Task<IReadOnlyList<Song>> GetAllAsync(CancellationToken ct = default)
         {
             return await _db.Songs
+                .Include(s => s.Charts)
                 .OrderBy(s => s.Rarity)
                 .ThenBy(s => s.Title)
                 .ToListAsync(ct);
@@ -33,7 +34,7 @@ namespace RhythmGame.Infrastructure.Persistence
 
         public async Task<Song?> GetByIdAsync(int songId, CancellationToken ct = default)
         {
-            return await _db.Songs.FirstOrDefaultAsync(s => s.Id == songId, ct);
+            return await _db.Songs.Include(s => s.Charts).FirstOrDefaultAsync(s => s.Id == songId, ct);
         }
     }
 }

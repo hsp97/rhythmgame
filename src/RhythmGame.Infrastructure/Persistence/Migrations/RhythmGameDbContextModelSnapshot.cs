@@ -169,9 +169,21 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
 
+                    b.Property<int>("Difficulty")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(2)
+                        .HasColumnName("difficulty");
+
                     b.Property<DateTime>("ExpiresAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("expires_at");
+
+                    b.Property<int>("KeyMode")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(6)
+                        .HasColumnName("key_mode");
 
                     b.Property<bool>("RewardClaimed")
                         .HasColumnType("boolean")
@@ -261,6 +273,12 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<int>("Difficulty")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(2)
+                        .HasColumnName("difficulty");
+
                     b.Property<int>("Good")
                         .HasColumnType("integer")
                         .HasColumnName("good");
@@ -303,9 +321,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.HasIndex("SongId", "KeyMode", "ScoreValue")
-                        .IsDescending(false, false, true)
-                        .HasDatabaseName("idx_song_keymode_score");
+                    b.HasIndex("SongId", "KeyMode", "Difficulty", "ScoreValue")
+                        .IsDescending(false, false, false, true)
+                        .HasDatabaseName("idx_song_keymode_difficulty_score");
 
                     b.ToTable("scores", (string)null);
                 });
@@ -324,12 +342,6 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(6,2)")
                         .HasColumnName("bpm");
 
-                    b.Property<string>("ChartHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)")
-                        .HasColumnName("chart_hash");
-
                     b.Property<int>("DurationMs")
                         .HasColumnType("integer")
                         .HasColumnName("duration_ms");
@@ -345,16 +357,6 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_playable");
-
-                    b.Property<int>("NoteCount")
-                        .HasColumnType("integer")
-                        .HasColumnName("note_count");
-
-                    b.Property<int>("NoteCount4")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(0)
-                        .HasColumnName("note_count_4");
 
                     b.Property<int>("Rarity")
                         .HasColumnType("integer")
@@ -375,12 +377,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 1,
                             Bpm = 120m,
-                            ChartHash = "hash01",
                             DurationMs = 128000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 559,
-                            NoteCount4 = 0,
                             Rarity = 1,
                             Title = "집으로 가는 길(트릭컬 리바이브 ost)"
                         },
@@ -388,12 +387,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 4,
                             Bpm = 158m,
-                            ChartHash = "hash04",
                             DurationMs = 183000,
                             IsFree = false,
                             IsPlayable = true,
-                            NoteCount = 1788,
-                            NoteCount4 = 0,
                             Rarity = 3,
                             Title = "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)"
                         },
@@ -401,12 +397,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 5,
                             Bpm = 88m,
-                            ChartHash = "hash05",
                             DurationMs = 108000,
                             IsFree = true,
                             IsPlayable = true,
-                            NoteCount = 496,
-                            NoteCount4 = 496,
                             Rarity = 1,
                             Title = "Eternal Dreamer (트릭컬 리바이브 ost)"
                         },
@@ -414,12 +407,9 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 6,
                             Bpm = 70m,
-                            ChartHash = "hash06",
                             DurationMs = 208000,
                             IsFree = false,
                             IsPlayable = true,
-                            NoteCount = 545,
-                            NoteCount4 = 549,
                             Rarity = 1,
                             Title = "실비아 테마극장(트릭컬 리바이브 ost)"
                         },
@@ -427,14 +417,118 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 7,
                             Bpm = 128m,
-                            ChartHash = "hash07",
                             DurationMs = 75000,
                             IsFree = false,
                             IsPlayable = true,
-                            NoteCount = 558,
-                            NoteCount4 = 530,
                             Rarity = 2,
                             Title = "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)"
+                        });
+                });
+
+            modelBuilder.Entity("RhythmGame.Domain.Entities.SongChart", b =>
+                {
+                    b.Property<int>("SongId")
+                        .HasColumnType("integer")
+                        .HasColumnName("song_id");
+
+                    b.Property<int>("KeyMode")
+                        .HasColumnType("integer")
+                        .HasColumnName("key_mode");
+
+                    b.Property<int>("Difficulty")
+                        .HasColumnType("integer")
+                        .HasColumnName("difficulty");
+
+                    b.Property<string>("ChartHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("chart_hash");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<int>("NoteCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("note_count");
+
+                    b.HasKey("SongId", "KeyMode", "Difficulty");
+
+                    b.ToTable("song_charts", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            SongId = 1,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash01",
+                            Level = 6,
+                            NoteCount = 559
+                        },
+                        new
+                        {
+                            SongId = 4,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash04",
+                            Level = 11,
+                            NoteCount = 1788
+                        },
+                        new
+                        {
+                            SongId = 5,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash05",
+                            Level = 4,
+                            NoteCount = 496
+                        },
+                        new
+                        {
+                            SongId = 5,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "hash05_4k",
+                            Level = 4,
+                            NoteCount = 496
+                        },
+                        new
+                        {
+                            SongId = 6,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash06",
+                            Level = 5,
+                            NoteCount = 545
+                        },
+                        new
+                        {
+                            SongId = 6,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "hash06_4k",
+                            Level = 5,
+                            NoteCount = 549
+                        },
+                        new
+                        {
+                            SongId = 7,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash07",
+                            Level = 7,
+                            NoteCount = 558
+                        },
+                        new
+                        {
+                            SongId = 7,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "hash07_4k",
+                            Level = 7,
+                            NoteCount = 530
                         });
                 });
 
@@ -654,6 +748,15 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RhythmGame.Domain.Entities.SongChart", b =>
+                {
+                    b.HasOne("RhythmGame.Domain.Entities.Song", null)
+                        .WithMany("Charts")
+                        .HasForeignKey("SongId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RhythmGame.Domain.Entities.SuspiciousLog", b =>
                 {
                     b.HasOne("RhythmGame.Domain.Entities.User", null)
@@ -670,6 +773,11 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         .HasForeignKey("RhythmGame.Domain.Entities.Wallet", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RhythmGame.Domain.Entities.Song", b =>
+                {
+                    b.Navigation("Charts");
                 });
 #pragma warning restore 612, 618
         }

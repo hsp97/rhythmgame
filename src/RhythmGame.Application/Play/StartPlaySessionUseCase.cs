@@ -26,13 +26,18 @@ namespace RhythmGame.Application.Play
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<PlayStartResponse> ExecuteAsync(long userId, int songId, CancellationToken ct = default)
+        public async Task<PlayStartResponse> ExecuteAsync(long userId, int songId, int keyMode, SongDifficulty difficulty, CancellationToken ct = default)
         {
             var song = await _songRepository.GetByIdAsync( songId, ct ) ?? throw new SongNotFoundException(songId);
 
             if(!song.IsPlayable)
             {
                 throw new SongNotPlayableException(songId);
+            }
+
+            if (song.FindChart(keyMode, difficulty) is null)
+            {
+                throw new SongChartNotFoundException(songId, keyMode, difficulty);
             }
 
             if (!song.IsFree && !(await _gachaRepository.OwnsSongAsync(userId,songId,ct)))
@@ -42,7 +47,7 @@ namespace RhythmGame.Application.Play
 
             var expiresAt = DateTime.UtcNow.AddMilliseconds(song.DurationMs).AddSeconds(60);
 
-            var session = PlaySession.Create(userId, songId,expiresAt);
+            var session = PlaySession.Create(userId, songId, keyMode, difficulty, expiresAt);
             _playRepository.AddPlaySession(session);
             await _unitOfWork.SaveChangesAsync(ct);
 

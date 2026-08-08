@@ -17,10 +17,18 @@ namespace RhythmGame.Application.Songs
                 Title: s.Title,
                 Bpm: s.Bpm,
                 DurationMs: s.DurationMs,
-                NoteCount: s.NoteCount,
                 Rarity: s.Rarity.ToString(),    // enum to string
                 IsFree: s.IsFree,
-                IsPlayable: s.IsPlayable
+                IsPlayable: s.IsPlayable,
+                Charts: s.Charts.
+                        OrderBy(c=>c.KeyMode).
+                        ThenBy(c=>c.Difficulty).
+                        Select(c=>new SongChartDto(
+                            KeyMode: c.KeyMode,
+                            Difficulty: c.Difficulty.ToString(),
+                            Level: c.Level,
+                            NoteCount: c.NoteCount
+                            )).ToList()
                 )).ToList();
         }
     }
