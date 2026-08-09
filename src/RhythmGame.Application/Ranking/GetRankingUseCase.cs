@@ -1,4 +1,5 @@
 ﻿using RhythmGame.Application.Auth;
+using RhythmGame.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,9 +18,9 @@ namespace RhythmGame.Application.Ranking
             _userRepository = userRepository;
         }
 
-        public async Task<IReadOnlyList<RankedPlayerDto>> TopAsync(int songId, int keyMode, int count, CancellationToken ct = default)
+        public async Task<IReadOnlyList<RankedPlayerDto>> TopAsync(int songId, int keyMode, SongDifficulty difficulty, int count, CancellationToken ct = default)
         {
-            var entries = await _rankingService.GetTopAsync(songId, keyMode, count);
+            var entries = await _rankingService.GetTopAsync(songId, keyMode, difficulty, count);
 
             if (entries.Count == 0)
             {
@@ -41,9 +42,9 @@ namespace RhythmGame.Application.Ranking
         }
 
         // 내 등수 (닉네임 포함)
-        public async Task<RankedPlayerDto?> MyRankAsync(int songId, int keyMode, long userId, CancellationToken ct = default)
+        public async Task<RankedPlayerDto?> MyRankAsync(int songId, int keyMode, SongDifficulty difficulty, long userId, CancellationToken ct = default)
         {
-            var entry = await _rankingService.GetUserRankAsync(songId, keyMode, userId);
+            var entry = await _rankingService.GetUserRankAsync(songId, keyMode, difficulty, userId);
             if (entry is null)
             {
                 return null;

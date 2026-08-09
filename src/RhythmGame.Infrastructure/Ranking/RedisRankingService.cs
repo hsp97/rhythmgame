@@ -1,4 +1,5 @@
 ﻿using RhythmGame.Application.Ranking;
+using RhythmGame.Domain.Entities;
 using StackExchange.Redis;
 
 namespace RhythmGame.Infrastructure.Ranking
@@ -12,19 +13,22 @@ namespace RhythmGame.Infrastructure.Ranking
             _redis = redis;
         }
 
-        // 곡별 ZEST 키: rank:song:{songId}:{keyMode}
-        private static string Key(int songId, int keyMode)
+        // 곡별 ZSET 키: rank:song:{songId}:{keyMode}[:{difficulty}]
+        //
+        // Normal만 접미사를 붙이지 않는다. 난이도 도입 이전에 쌓인 키가 곧 NORMAL 리더보드
+        private static string Key(int songId, int keyMode, SongDifficulty difficulty)
         {
-            return $"rank:song:{songId}:{keyMode}";
+            return difficulty == SongDifficulty.Normal
+                ? $"rank:song:{songId}:{keyMode}"
+                : $"rank:song:{songId}:{keyMode}:{difficulty.ToString().ToLowerInvariant()}";
         }
 
 
         // 상위 데이터
-        public async Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int keyMode, int count)
+        public async Task<IReadOnlyList<RankingEntry>> GetTopAsync(int songId, int keyMode, SongDifficulty difficulty, int count)
         {
             var db = _redis.GetDatabase();
-            var entries = await db.SortedSetRangeByRankWithScoresAsync(Key(songId, keyMode), 0, count - 1, Order.Descending);
-
+            var entries = await db.SortedSetRangeByRankWithScoresAsync(Key(songId, keyMode, difficulty), 0, count - 1, Order.Descending);
 
             var result = new List<RankingEntry>();
             for (int i = 0; i < entries.Length; i++) 
@@ -36,10 +40,10 @@ namespace RhythmGame.Infrastructure.Ranking
         }
 
         // 유저 랭크
-        public async Task<RankingEntry?> GetUserRankAsync(int songId, int keyMode, long userId)
+        public async Task<RankingEntry?> GetUserRankAsync(int songId, int keyMode, SongDifficulty difficulty, long userId)
         {
             var db = _redis.GetDatabase();
-            var key = Key(songId, keyMode);
+            var key = Key(songId, keyMode, difficulty);
 
             long? rank = await db.SortedSetRankAsync(key, userId, Order.Descending);
             if(rank == null)
@@ -52,10 +56,10 @@ namespace RhythmGame.Infrastructure.Ranking
         }
 
         // 스코어 업데이트
-        public async Task UpdateScoreAsync(int songId, int keyMode, long userId, int score)
+        public async Task UpdateScoreAsync(int songId, int keyMode, SongDifficulty difficulty, long userId, int score)
         {
             var db = _redis.GetDatabase();
-            await db.SortedSetAddAsync(Key(songId, keyMode), userId, score, SortedSetWhen.GreaterThan);
+            await db.SortedSetAddAsync(Key(songId, keyMode, difficulty), userId, score, SortedSetWhen.GreaterThan);
         }
     }
 }

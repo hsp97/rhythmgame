@@ -38,7 +38,9 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 SongChart.Create(6, 6, SongDifficulty.Normal, 5, 545, "hash06"),
                 SongChart.Create(6, 4, SongDifficulty.Normal, 5, 549, "hash06_4k"),
                 SongChart.Create(7, 6, SongDifficulty.Normal, 7, 558, "hash07"),
-                SongChart.Create(7, 4, SongDifficulty.Normal, 7, 530, "hash07_4k")
+                SongChart.Create(7, 4, SongDifficulty.Normal, 7, 530, "hash07_4k"),
+                SongChart.Create(7, 6, SongDifficulty.Easy, 5, 411, "hash07_6e"),
+                SongChart.Create(7, 4, SongDifficulty.Easy, 6, 436, "hash07_4e")
             );
         }
     }
