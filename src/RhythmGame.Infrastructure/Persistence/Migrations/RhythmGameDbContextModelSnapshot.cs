@@ -474,7 +474,25 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 2,
                             ChartHash = "hash04",
                             Level = 11,
-                            NoteCount = 1788
+                            NoteCount = 1768
+                        },
+                        new
+                        {
+                            SongId = 4,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "hash04_4n",
+                            Level = 11,
+                            NoteCount = 1278
+                        },
+                        new
+                        {
+                            SongId = 4,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "hash04_4h",
+                            Level = 13,
+                            NoteCount = 1620
                         },
                         new
                         {
@@ -519,7 +537,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 2,
                             ChartHash = "hash07",
                             Level = 7,
-                            NoteCount = 558
+                            NoteCount = 555
                         },
                         new
                         {
