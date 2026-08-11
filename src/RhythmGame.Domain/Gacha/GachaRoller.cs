@@ -16,8 +16,7 @@ namespace RhythmGame.Domain.Gacha
         {
             var roll = _random.Next(1, 101);
 
-            // 가중치 구간
-            // 1~70, 71~95, 96~100
+            // 가중치
             var section = 0;
             foreach (var (name, weigth) in GachaConst.RarityWeights) 
             {

@@ -7,9 +7,9 @@ namespace RhythmGame.Application.Gacha
 {
     public class PullGachaUseCase
     {
-        private IGachaRepository _gachaRepository;
-        private IWalletRepository _walletRepository;
-        private GachaRoller _roller;
+        private readonly IGachaRepository _gachaRepository;
+        private readonly IWalletRepository _walletRepository;
+        private readonly GachaRoller _roller;
         private readonly IUnitOfWork _uow;
 
         public PullGachaUseCase(IGachaRepository gachaRepository, IWalletRepository walletRepository, GachaRoller roller, IUnitOfWork uow)
@@ -28,15 +28,15 @@ namespace RhythmGame.Application.Gacha
             if(existing is not null)
             {
                 var rarity = await _gachaRepository.GetRarityBySongIdAsync(existing.SongId, ct);
-                var w = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("Wallet not found.");
-                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("Pity counter not found.");
+                var w = await _walletRepository.GetByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("지갑 없음");
+                var p = await _walletRepository.GetPityByUserIdAsync(userId, ct) ?? throw new InvalidOperationException("천장없음");
 
                 return new GachaDto(existing.SongId,
                                     rarity,
                                     existing.WasDuplicate,
                                     existing.RefundedCoin,
-                                    w!.Balance,
-                                    p!.Points);
+                                    w.Balance,
+                                    p.Points);
             }
 
             // 지갑 로드, 잔액 사전 체크 

@@ -4,8 +4,8 @@ using RhythmGame.Application.Songs;
 using RhythmGame.Application.Wallets;
 using RhythmGame.Domain.Entities;
 using RhythmGame.Domain.Play;
-using System.ComponentModel;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 
 namespace RhythmGame.Application.Play
 {
@@ -19,6 +19,7 @@ namespace RhythmGame.Application.Play
 
         private readonly PlayResultValidator _validator;
         private readonly IRankingService _rankingService;
+        private readonly ILogger<CompletePlaySessionUseCase> _logger;
         // 플레이 완료
         public CompletePlaySessionUseCase(
             IPlayRepository playRepository,
@@ -27,7 +28,8 @@ namespace RhythmGame.Application.Play
             PlayResultEvaluator evaluator,
             IUnitOfWork uow,
             PlayResultValidator validator,
-            IRankingService rankingService
+            IRankingService rankingService,
+            ILogger<CompletePlaySessionUseCase> logger
             )
         {
             _playRepository = playRepository;
@@ -37,6 +39,7 @@ namespace RhythmGame.Application.Play
             _uow = uow;
             _validator = validator;
             _rankingService = rankingService;
+            _logger = logger;
         }
 
         public async Task<PlayCompleteResponse> ExecuteAsync(
@@ -155,13 +158,14 @@ namespace RhythmGame.Application.Play
             }
 
             // 랭킹 캐시 업데이트
+            // 실패해도 보상은 주도록
             try
             {
                 await _rankingService.UpdateScoreAsync(song.Id, session.KeyMode, session.Difficulty, userId, eval.ScoreValue);
             }
-            catch
+            catch (Exception ex)
             {
-                // 실패해도 보상은 주도록
+                _logger.LogWarning(ex, "랭킹 캐시 갱신 실패 songId={SongId} userId={UserId}", song.Id, userId);
             }
             
             return new PlayCompleteResponse(eval.ScoreValue, eval.RewardCoin, wallet.Balance);

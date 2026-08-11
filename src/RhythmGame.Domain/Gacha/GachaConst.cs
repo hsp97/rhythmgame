@@ -1,4 +1,3 @@
-
 using RhythmGame.Domain.Entities;
 
 namespace RhythmGame.Domain.Gacha
