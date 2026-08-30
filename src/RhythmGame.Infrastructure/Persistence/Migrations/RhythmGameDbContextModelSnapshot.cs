@@ -426,8 +426,8 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = 8,
-                            Bpm = 160m,
-                            DurationMs = 160000,
+                            Bpm = 156m,
+                            DurationMs = 130000,
                             IsFree = false,
                             IsPlayable = true,
                             Rarity = 2,
@@ -583,7 +583,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 1,
                             ChartHash = "hash08_6e",
                             Level = 5,
-                            NoteCount = 562
+                            NoteCount = 365
                         },
                         new
                         {
@@ -592,7 +592,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 2,
                             ChartHash = "hash08_6n",
                             Level = 8,
-                            NoteCount = 952
+                            NoteCount = 774
                         },
                         new
                         {
@@ -600,8 +600,35 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             KeyMode = 6,
                             Difficulty = 3,
                             ChartHash = "hash08_6h",
-                            Level = 12,
-                            NoteCount = 1420
+                            Level = 13,
+                            NoteCount = 1233
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 4,
+                            Difficulty = 1,
+                            ChartHash = "hash08_4e",
+                            Level = 5,
+                            NoteCount = 365
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "hash08_4n",
+                            Level = 9,
+                            NoteCount = 774
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "hash08_4h",
+                            Level = 14,
+                            NoteCount = 1233
                         });
                 });
 
