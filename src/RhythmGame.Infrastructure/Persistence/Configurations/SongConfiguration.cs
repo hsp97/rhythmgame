@@ -38,7 +38,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 183000, false, SongRarity.SSR, true),
                 Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 88, 108000, true, SongRarity.R, true),
                 Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 208000, false, SongRarity.R, true),
-                Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 128, 75000, false, SongRarity.SR, true)
+                Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 128, 75000, false, SongRarity.SR, true),
+                Song.Seed(8, "트릭컬 메인 브금. (트릭컬 리바이브 ost)", 160, 160000, false, SongRarity.SR, true)
             );
 
         }

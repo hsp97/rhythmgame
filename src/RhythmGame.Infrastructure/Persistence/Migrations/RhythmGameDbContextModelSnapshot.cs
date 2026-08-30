@@ -422,6 +422,16 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsPlayable = true,
                             Rarity = 2,
                             Title = "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Bpm = 160m,
+                            DurationMs = 160000,
+                            IsFree = false,
+                            IsPlayable = true,
+                            Rarity = 2,
+                            Title = "트릭컬 메인 브금. (트릭컬 리바이브 ost)"
                         });
                 });
 
@@ -565,6 +575,33 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             ChartHash = "hash07_4e",
                             Level = 6,
                             NoteCount = 436
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 6,
+                            Difficulty = 1,
+                            ChartHash = "hash08_6e",
+                            Level = 5,
+                            NoteCount = 562
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "hash08_6n",
+                            Level = 8,
+                            NoteCount = 952
+                        },
+                        new
+                        {
+                            SongId = 8,
+                            KeyMode = 6,
+                            Difficulty = 3,
+                            ChartHash = "hash08_6h",
+                            Level = 12,
+                            NoteCount = 1420
                         });
                 });
 
