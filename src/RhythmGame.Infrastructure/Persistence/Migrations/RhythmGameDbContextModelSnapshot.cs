@@ -432,6 +432,16 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsPlayable = true,
                             Rarity = 2,
                             Title = "트릭컬 메인 브금. (트릭컬 리바이브 ost)"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Bpm = 76m,
+                            DurationMs = 232153,
+                            IsFree = false,
+                            IsPlayable = true,
+                            Rarity = 2,
+                            Title = "마음 닿은 봄 (Full ver.)"
                         });
                 });
 
@@ -629,6 +639,60 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             ChartHash = "hash08_4h",
                             Level = 14,
                             NoteCount = 1037
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 6,
+                            Difficulty = 1,
+                            ChartHash = "7fd247eb1666297aac444e551759af13e93279c53f2db23aacc2e4f005c73133",
+                            Level = 3,
+                            NoteCount = 363
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "45ac2944933bef10ae566a134b2a5a1e926dec6e998148ad2d0822e74ec21e24",
+                            Level = 6,
+                            NoteCount = 676
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 6,
+                            Difficulty = 3,
+                            ChartHash = "83accd674b18cde8d2d1cb0a2f6d16a9814762b1d779b0393e74e52045c82d48",
+                            Level = 9,
+                            NoteCount = 928
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 4,
+                            Difficulty = 1,
+                            ChartHash = "dd05874795f739558e219fd0f4f66816e9be3680c34106b2cbf094d94568deb4",
+                            Level = 3,
+                            NoteCount = 341
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "041004870f4390f28652438b9dd8f913a65dc92e1e659324c8127f97c9d19ddd",
+                            Level = 5,
+                            NoteCount = 582
+                        },
+                        new
+                        {
+                            SongId = 9,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "db667f9237677e145b51fe931b2f4059e855e29822e7c9b9fac398a9d93a5cb5",
+                            Level = 8,
+                            NoteCount = 862
                         });
                 });
 
