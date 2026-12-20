@@ -442,6 +442,16 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsPlayable = true,
                             Rarity = 2,
                             Title = "마음 닿은 봄 (Full ver.)"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Bpm = 170m,
+                            DurationMs = 129289,
+                            IsFree = false,
+                            IsPlayable = true,
+                            Rarity = 2,
+                            Title = "Kira Kira ☆ Kishya"
                         });
                 });
 
@@ -693,6 +703,60 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             ChartHash = "db667f9237677e145b51fe931b2f4059e855e29822e7c9b9fac398a9d93a5cb5",
                             Level = 8,
                             NoteCount = 862
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 6,
+                            Difficulty = 1,
+                            ChartHash = "4376e9804abf3c2ed643fceda02215dc64a0585d3b8c9aaf9cace1ba8a2e7e42",
+                            Level = 5,
+                            NoteCount = 349
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "e2405b903e796f9826ab0800cd8f4f24dbc5c1832703f37ddd98a1eecd131d80",
+                            Level = 8,
+                            NoteCount = 637
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 6,
+                            Difficulty = 3,
+                            ChartHash = "197bf2faa97afbc84b830a16e5f5b240535acfb6155511de01d1f84c04160425",
+                            Level = 12,
+                            NoteCount = 918
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 4,
+                            Difficulty = 1,
+                            ChartHash = "a7a4cd650935a9c382818b68432d487576b7ef5b8f6baf7aa1dff87b9eaa68d0",
+                            Level = 4,
+                            NoteCount = 330
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "7340e0a7d8624d28caacfab15d5a9c1b2e6ac418d1eb80c6b7fffaae20578dc9",
+                            Level = 7,
+                            NoteCount = 585
+                        },
+                        new
+                        {
+                            SongId = 10,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "da713d4d15c7dc17ae911eead106aa158f793271b7737f7c0a1fe4978cd6d41c",
+                            Level = 11,
+                            NoteCount = 850
                         });
                 });
 

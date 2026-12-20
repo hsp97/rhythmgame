@@ -40,7 +40,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 205855, false, SongRarity.R, true),
                 Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 180, 70170, false, SongRarity.SR, true),
                 Song.Seed(8, "트릭컬 메인 브금. (트릭컬 리바이브 ost)", 156, 124136, false, SongRarity.SR, true),
-                Song.Seed(9, "마음 닿은 봄 (Full ver.)", 76, 232153, false, SongRarity.SR, true)
+                Song.Seed(9, "마음 닿은 봄 (Full ver.)", 76, 232153, false, SongRarity.SR, true),
+                Song.Seed(10, "Kira Kira ☆ Kishya", 170, 129289, false, SongRarity.SR, true)
             );
 
         }
