@@ -376,8 +376,8 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = 1,
-                            Bpm = 120m,
-                            DurationMs = 128000,
+                            Bpm = 88m,
+                            DurationMs = 170040,
                             IsFree = true,
                             IsPlayable = true,
                             Rarity = 1,
@@ -386,8 +386,8 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = 4,
-                            Bpm = 158m,
-                            DurationMs = 183000,
+                            Bpm = 160m,
+                            DurationMs = 180088,
                             IsFree = false,
                             IsPlayable = true,
                             Rarity = 3,
@@ -396,8 +396,8 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = 5,
-                            Bpm = 88m,
-                            DurationMs = 108000,
+                            Bpm = 85m,
+                            DurationMs = 103680,
                             IsFree = true,
                             IsPlayable = true,
                             Rarity = 1,
@@ -407,7 +407,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 6,
                             Bpm = 70m,
-                            DurationMs = 208000,
+                            DurationMs = 205855,
                             IsFree = false,
                             IsPlayable = true,
                             Rarity = 1,
@@ -416,8 +416,8 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = 7,
-                            Bpm = 128m,
-                            DurationMs = 75000,
+                            Bpm = 180m,
+                            DurationMs = 70170,
                             IsFree = false,
                             IsPlayable = true,
                             Rarity = 2,
@@ -427,7 +427,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                         {
                             Id = 8,
                             Bpm = 156m,
-                            DurationMs = 130000,
+                            DurationMs = 124136,
                             IsFree = false,
                             IsPlayable = true,
                             Rarity = 2,
@@ -583,7 +583,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 1,
                             ChartHash = "hash08_6e",
                             Level = 5,
-                            NoteCount = 365
+                            NoteCount = 402
                         },
                         new
                         {
@@ -592,7 +592,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 2,
                             ChartHash = "hash08_6n",
                             Level = 8,
-                            NoteCount = 774
+                            NoteCount = 781
                         },
                         new
                         {
@@ -601,7 +601,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 3,
                             ChartHash = "hash08_6h",
                             Level = 13,
-                            NoteCount = 1233
+                            NoteCount = 1300
                         },
                         new
                         {
@@ -610,7 +610,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 1,
                             ChartHash = "hash08_4e",
                             Level = 5,
-                            NoteCount = 365
+                            NoteCount = 375
                         },
                         new
                         {
@@ -619,7 +619,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 2,
                             ChartHash = "hash08_4n",
                             Level = 9,
-                            NoteCount = 774
+                            NoteCount = 693
                         },
                         new
                         {
@@ -628,7 +628,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             Difficulty = 3,
                             ChartHash = "hash08_4h",
                             Level = 14,
-                            NoteCount = 1233
+                            NoteCount = 1037
                         });
                 });
 

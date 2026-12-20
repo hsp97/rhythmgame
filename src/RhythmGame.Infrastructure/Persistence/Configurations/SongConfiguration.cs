@@ -32,14 +32,14 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
 
             // 시드 데이터
             builder.HasData(
-                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 120, 128000, true, SongRarity.R, true),
+                Song.Seed(1, "집으로 가는 길(트릭컬 리바이브 ost)", 88, 170040, true, SongRarity.R, true),
                 // Song.Seed(2, "MAESTRO THEME (TFT OST)", 110, 153000, true, SongRarity.R, true),
                 // Song.Seed(3, "Siver Scrapes (LoL OST)", 140, 186000, false, SongRarity.SSR, true),
-                Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 158, 183000, false, SongRarity.SSR, true),
-                Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 88, 108000, true, SongRarity.R, true),
-                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 208000, false, SongRarity.R, true),
-                Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 128, 75000, false, SongRarity.SR, true),
-                Song.Seed(8, "트릭컬 메인 브금. (트릭컬 리바이브 ost)", 156, 130000, false, SongRarity.SR, true)
+                Song.Seed(4, "끝까지 걸어가고 싶어(트릭컬 리바이브 ost)", 160, 180088, false, SongRarity.SSR, true),
+                Song.Seed(5, "Eternal Dreamer (트릭컬 리바이브 ost)", 85, 103680, true, SongRarity.R, true),
+                Song.Seed(6, "실비아 테마극장(트릭컬 리바이브 ost)", 70, 205855, false, SongRarity.R, true),
+                Song.Seed(7, "본 교관은 교주에게 실망했다. (트릭컬 리바이브 ost)", 180, 70170, false, SongRarity.SR, true),
+                Song.Seed(8, "트릭컬 메인 브금. (트릭컬 리바이브 ost)", 156, 124136, false, SongRarity.SR, true)
             );
 
         }
