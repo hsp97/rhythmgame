@@ -62,13 +62,13 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 SongChart.Create(9, 4, SongDifficulty.Normal, 5, 582, "041004870f4390f28652438b9dd8f913a65dc92e1e659324c8127f97c9d19ddd"),
                 SongChart.Create(9, 4, SongDifficulty.Hard, 8, 862, "db667f9237677e145b51fe931b2f4059e855e29822e7c9b9fac398a9d93a5cb5"),
 
-                SongChart.Create(10, 6, SongDifficulty.Easy, 5, 349, "4376e9804abf3c2ed643fceda02215dc64a0585d3b8c9aaf9cace1ba8a2e7e42"),
-                SongChart.Create(10, 6, SongDifficulty.Normal, 8, 637, "e2405b903e796f9826ab0800cd8f4f24dbc5c1832703f37ddd98a1eecd131d80"),
-                SongChart.Create(10, 6, SongDifficulty.Hard, 12, 918, "197bf2faa97afbc84b830a16e5f5b240535acfb6155511de01d1f84c04160425"),
+                SongChart.Create(10, 6, SongDifficulty.Easy, 5, 433, "a96761199a11fc9387191b1d1b6d72dd98041fe06a2227acb6f0c9badf83b46c"),
+                SongChart.Create(10, 6, SongDifficulty.Normal, 8, 726, "e5342ed570ae80f5598a8ed06c16749cf34548befb7bcde40ccfef9dd6415656"),
+                SongChart.Create(10, 6, SongDifficulty.Hard, 12, 1017, "d73f6628f7af6774d98eee3ae332a8d94ff2cd5a5e07c53d3b89ef176670d1a7"),
 
-                SongChart.Create(10, 4, SongDifficulty.Easy, 4, 330, "a7a4cd650935a9c382818b68432d487576b7ef5b8f6baf7aa1dff87b9eaa68d0"),
-                SongChart.Create(10, 4, SongDifficulty.Normal, 7, 585, "7340e0a7d8624d28caacfab15d5a9c1b2e6ac418d1eb80c6b7fffaae20578dc9"),
-                SongChart.Create(10, 4, SongDifficulty.Hard, 11, 850, "da713d4d15c7dc17ae911eead106aa158f793271b7737f7c0a1fe4978cd6d41c")
+                SongChart.Create(10, 4, SongDifficulty.Easy, 4, 427, "0ee749378c3100a395a86a7256a49235bcbbe922a4581d2db91ae6fd0cf17419"),
+                SongChart.Create(10, 4, SongDifficulty.Normal, 7, 676, "9996ba759dc0b47e76e4fecb6241b0d2a67e0b83c42efcff275758c690de1989"),
+                SongChart.Create(10, 4, SongDifficulty.Hard, 11, 958, "696f162127a3cbe8aa8081266668b92f232b1e88410f0ab5c50be7900a26d191")
             );
         }
     }
