@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\RhythmGame.Application\RhythmGame.Application.csproj" />
     <ProjectReference Include="..\..\src\RhythmGame.Domain\RhythmGame.Domain.csproj" />
   </ItemGroup>
 

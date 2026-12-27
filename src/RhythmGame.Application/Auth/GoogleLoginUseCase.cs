@@ -11,13 +11,15 @@ namespace RhythmGame.Application.Auth
         private readonly IGoogleTokenVerifier _googleVerifier;
         private readonly IUserRepository _userRepository;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
+        private readonly UserAccountCreator _accountCreator;
         private readonly IUnitOfWork _unitOfWork;
 
-        public GoogleLoginUseCase(IGoogleTokenVerifier googleVerifier, IUserRepository userRepository, IJwtTokenGenerator jwtTokenGenerator, IUnitOfWork unitOfWork)
+        public GoogleLoginUseCase(IGoogleTokenVerifier googleVerifier, IUserRepository userRepository, IJwtTokenGenerator jwtTokenGenerator, UserAccountCreator accountCreator, IUnitOfWork unitOfWork)
         {
             _googleVerifier = googleVerifier;
             _userRepository = userRepository;
             _jwtTokenGenerator = jwtTokenGenerator;
+            _accountCreator = accountCreator;
             _unitOfWork = unitOfWork;
         }
 
@@ -32,27 +34,9 @@ namespace RhythmGame.Application.Auth
             // 없으면 신규 생성
             if(user == null)
             {
-                await using var transaction = await _unitOfWork.BeginTransactionAsync(ct);
-
-                try
-                {
-                    string username = $"google_{info.Sub}"; // username sub로 중복 방지
-                    user = User.CreateGoogleUser(info.Sub, info.Email, username, info.Name);
-
-                    _userRepository.Add(user);
-                    await _unitOfWork.SaveChangesAsync(ct); // 저장 후 user.id 선 발급
-
-                    _userRepository.AddWallet(Wallet.Create(user.Id));  // 지갑 생성
-                    _userRepository.AddPityCounter(PityCounter.Create(user.Id)); // 천장 생성
-                    await _unitOfWork.SaveChangesAsync(ct);
-
-                    await transaction.CommitAsync(ct);
-                }
-                catch 
-                {
-                    await transaction.RollbackAsync(ct);
-                    throw;
-                }
+                string username = $"google_{info.Sub}"; // username sub로 중복 방지
+                user = User.CreateGoogleUser(info.Sub, info.Email, username, info.Name);
+                await _accountCreator.CreateAsync(user, ct);
             }
 
             // 로그인 기록

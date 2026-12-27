@@ -13,9 +13,6 @@ namespace RhythmGame.Application.Play
         // 점수 기록 (저장은 UoW)
         void AddScore(Score score);
 
-        // 코인 감사 로그 추가
-        void AddCoinGrant(CoinGrant grant);
-
         // 의심 로그 추가
         void AddSuspiciousLog(SuspiciousLog log);
     }

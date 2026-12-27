@@ -33,11 +33,14 @@ namespace RhythmGame.Application.Gacha
 
                 return new GachaDto(existing.SongId,
                                     rarity,
-                                    existing.WasDuplicate,
-                                    existing.RefundedCoin,
                                     w.Balance,
                                     p.Points);
             }
+
+            // 미보유 곡만 후보로. 다 모았으면 코인을 쓰기 전에 끝낸다
+            var candidates = await _gachaRepository.GetUnownedCandidatesAsync(userId, ct);
+            if (candidates.Count == 0)
+                throw new GachaPoolEmptyException();
 
             // 지갑 로드, 잔액 사전 체크 
             var wallet = await _walletRepository.GetByUserIdAsync(userId, ct)
@@ -54,45 +57,15 @@ namespace RhythmGame.Application.Gacha
                 // 코인 차감
                 wallet.Debit(GachaConst.PullCost);
 
-                // 서버 난수
-                var rarity = _roller.RollRarity();
-
-                // 해당 등급에서 랜덤 1곡
-                var songIds = await _gachaRepository.GetSongIdsByRarityAsync(rarity, ct);
-
-                // 빈 등급이면 곡 있는 등급으로 폴백 (rarity도 바꿔서 환불/DTO 일치)
-                if (songIds.Count == 0)
-                {
-                    foreach (var fb in new[] { SongRarity.SSR, SongRarity.SR, SongRarity.R })
-                    {
-                        var alt = await _gachaRepository.GetSongIdsByRarityAsync(fb, ct);
-                        if (alt.Count > 0) { rarity = fb; songIds = alt; break; }
-                    }
-                    if (songIds.Count == 0)
-                        throw new GachaPoolEmptyException();
-                }
-
-                var songId = _roller.PickSongId(songIds);
-
-                // 보유 여부 체크
-                var wasDuplicate = await _gachaRepository.OwnsSongAsync(userId, songId, ct);
-                var refunded = 0;
-                if (wasDuplicate)
-                {
-                    // dictionary 형태 조회
-                    refunded = GachaConst.DuplicateRefund[rarity];
-                    wallet.Credit(refunded);
-                }
-                else
-                {
-                    _gachaRepository.AddInventory(Inventory.Create(userId, songId));
-                }
+                // 서버 난수로 등급 → 곡 추첨
+                var picked = _roller.Pick(candidates);
+                _gachaRepository.AddInventory(Inventory.Create(userId, picked.SongId));
 
                 // 천장 +1
                 pity.Accumulate();
 
                 // 이력 기록
-                var pull = GachaPull.Create(userId, songId, GachaConst.PullCost, wasDuplicate, refunded, idempotencyKey);
+                var pull = GachaPull.Create(userId, picked.SongId, GachaConst.PullCost, idempotencyKey);
                 _gachaRepository.AddGachaPull(pull);
 
                 // 저장 + 커밋. 
@@ -100,7 +73,7 @@ namespace RhythmGame.Application.Gacha
                 await _uow.SaveChangesAsync(ct);
                 await tx.CommitAsync(ct);
 
-                return new GachaDto(songId, rarity, wasDuplicate, refunded, wallet.Balance, pity.Points);
+                return new GachaDto(picked.SongId, picked.Rarity, wallet.Balance, pity.Points);
             }
             catch
             {

@@ -6,6 +6,6 @@ namespace RhythmGame.Application.Gacha
 {
     public class GachaPoolEmptyException : Exception
     {
-        public GachaPoolEmptyException() : base("가챠 가능한 곡이 없습니다.") { }
+        public GachaPoolEmptyException() : base("새로 뽑을 수 있는 곡이 없습니다.") { }
     }
 }

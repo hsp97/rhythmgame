@@ -30,6 +30,7 @@ namespace RhythmGame.Application
             // services.AddScoped<IGetWalletsUseCase, GetWalletsUseCase>();
             // services.AddScoped<IGetInventoryUseCase, GetInventoryUseCase>();
 
+            services.AddScoped<UserAccountCreator>();
             services.AddScoped<RegisterUserUseCase>();
             services.AddScoped<LoginUserUseCase>();
             services.AddScoped<GetUserProfileUseCase>();

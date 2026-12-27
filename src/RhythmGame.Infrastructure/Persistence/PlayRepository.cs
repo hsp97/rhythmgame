@@ -18,11 +18,6 @@ namespace RhythmGame.Infrastructure.Persistence
             _db.PlaySessions.Add(session);
         }
 
-        public void AddCoinGrant(CoinGrant grant)
-        {
-            _db.CoinGrants.Add(grant);
-        }
-
         public void AddScore(Score score)
         {
             _db.Scores.Add(score);

@@ -13,14 +13,5 @@ namespace RhythmGame.Domain.Gacha
             { SongRarity.SR, 30},
             { SongRarity.SSR, 20},
         };
-
-        /// 환불 코인
-        public static readonly IReadOnlyDictionary<SongRarity, int> DuplicateRefund =
-            new Dictionary<SongRarity, int>
-            {
-            { SongRarity.R,   10  },
-            { SongRarity.SR,  30 },
-            { SongRarity.SSR, 50 }
-            };
     }
 }

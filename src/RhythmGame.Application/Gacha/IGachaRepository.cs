@@ -1,4 +1,5 @@
 using RhythmGame.Domain.Entities;
+using RhythmGame.Domain.Gacha;
 
 namespace RhythmGame.Application.Gacha
 {
@@ -7,8 +8,8 @@ namespace RhythmGame.Application.Gacha
         // 가챠 결과 조회 (중복 요청 방지)
         Task<GachaPull?> GetByIdempotencyKeyAsync(long userId, string key, CancellationToken ct = default);
 
-        // 특정 등급 곡 ID 목록
-        Task<IReadOnlyList<int>> GetSongIdsByRarityAsync(SongRarity rarity, CancellationToken ct = default);
+        // 유저가 아직 보유하지 않은 뽑기 대상 곡
+        Task<IReadOnlyList<GachaCandidate>> GetUnownedCandidatesAsync(long userId, CancellationToken ct = default);
 
         // 유저 보유 곡 
         Task<bool> OwnsSongAsync(long userId, int songId, CancellationToken ct = default);

@@ -143,7 +143,7 @@ namespace RhythmGame.Application.Play
                 if (eval.RewardCoin > 0) 
                 {
                     wallet.Credit(eval.RewardCoin);
-                    _playRepository.AddCoinGrant(CoinGrant.Create(userId, eval.RewardCoin, CoinGrantReason.PlayReward, session.Id));
+                    _walletRepository.AddCoinGrant(CoinGrant.Create(userId, eval.RewardCoin, CoinGrantReason.PlayReward, session.Id));
                 }
 
                 session.ClaimReward();

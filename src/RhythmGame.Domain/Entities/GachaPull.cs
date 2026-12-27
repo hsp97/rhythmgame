@@ -13,10 +13,10 @@ namespace RhythmGame.Domain.Entities
 
         public int CoinCost { get; private set; }
 
-        // 이미 보유
+        // 이미 보유. 보유 곡이 뽑히던 시절의 이력용이며 새 이력은 항상 false
         public bool WasDuplicate { get; private set; }
 
-        // 중복 환원 코인 중복아니면 0
+        // 중복 환원 코인. 위와 같은 이력용이며 새 이력은 항상 0
         public int RefundedCoin {  get; private set; }
 
         // 멱등성 키
@@ -30,8 +30,6 @@ namespace RhythmGame.Domain.Entities
             long userId,
             int songId,
             int coinCost,
-            bool wasDuplicate,
-            int refundedCoin,
             string idempotencyKey)
         {
             if (string.IsNullOrWhiteSpace(idempotencyKey))
@@ -42,8 +40,6 @@ namespace RhythmGame.Domain.Entities
                 UserId = userId,
                 SongId = songId,
                 CoinCost = coinCost,
-                WasDuplicate = wasDuplicate,
-                RefundedCoin = refundedCoin,
                 IdempotencyKey = idempotencyKey,
                 CreatedAt = DateTime.UtcNow
             };

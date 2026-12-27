@@ -5,6 +5,7 @@
         PlayReward = 1, // 곡 클리어 보상
         GachaRefund = 2,    // 가챠 중복 환원
         GachaSpend = 3, // 가챠 소비
+        SignupBonus = 4, // 첫 가입 보너스
     }
     // coin 증감 로그
     public class CoinGrant

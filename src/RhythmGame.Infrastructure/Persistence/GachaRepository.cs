@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RhythmGame.Application.Gacha;
 using RhythmGame.Domain.Entities;
+using RhythmGame.Domain.Gacha;
 
 namespace RhythmGame.Infrastructure.Persistence
 {
@@ -28,11 +29,12 @@ namespace RhythmGame.Infrastructure.Persistence
             return await _db.GachaPulls.FirstOrDefaultAsync(g => g.UserId == userId && g.IdempotencyKey == key, ct);
         }
 
-        public async Task<IReadOnlyList<int>> GetSongIdsByRarityAsync(SongRarity rarity, CancellationToken ct = default)
+        public async Task<IReadOnlyList<GachaCandidate>> GetUnownedCandidatesAsync(long userId, CancellationToken ct = default)
         {
             return await _db.Songs
-                        .Where(s => s.Rarity == rarity && !s.IsFree && s.IsPlayable)
-                        .Select(s => s.Id)
+                        .Where(s => !s.IsFree && s.IsPlayable
+                                 && !_db.Inventory.Any(i => i.UserId == userId && i.SongId == s.Id))
+                        .Select(s => new GachaCandidate(s.Id, s.Rarity))
                         .ToListAsync(ct);
         }
 

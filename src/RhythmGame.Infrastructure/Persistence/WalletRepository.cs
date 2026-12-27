@@ -22,5 +22,10 @@ namespace RhythmGame.Infrastructure.Persistence
         {
             return await _db.PityCounters.FirstOrDefaultAsync(p => p.UserId == userId, ct);
         }
+
+        public void AddCoinGrant(CoinGrant grant)
+        {
+            _db.CoinGrants.Add(grant);
+        }
     }
 }
