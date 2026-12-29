@@ -452,6 +452,16 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsPlayable = true,
                             Rarity = 2,
                             Title = "Kira Kira ☆ Kishya"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Bpm = 150m,
+                            DurationMs = 140267,
+                            IsFree = false,
+                            IsPlayable = true,
+                            Rarity = 3,
+                            Title = "엘리아스 프론티어 - 죽음"
                         });
                 });
 
@@ -784,6 +794,60 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             ChartHash = "696f162127a3cbe8aa8081266668b92f232b1e88410f0ab5c50be7900a26d191",
                             Level = 11,
                             NoteCount = 958
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 6,
+                            Difficulty = 1,
+                            ChartHash = "db77d7215e05ce9d735fb63c5a9c9e931c27923165b4afc6d285177979e9ec4f",
+                            Level = 5,
+                            NoteCount = 380
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "5e724a41ddc445286fb4512a4699e414aa43e0a6516800d41ddca3809173bdab",
+                            Level = 8,
+                            NoteCount = 729
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 6,
+                            Difficulty = 3,
+                            ChartHash = "d775b41ef9930e929788d1e9bee39135e4f43a1e5d56de4c44edc9ff97127714",
+                            Level = 12,
+                            NoteCount = 1026
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 4,
+                            Difficulty = 1,
+                            ChartHash = "bbf9abf9fd21a370aab966fc92dfc00022ca800a751f36d3037a57cdcbe843b1",
+                            Level = 4,
+                            NoteCount = 368
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "abab05bfd544d531abe21a4cad8331cbd5b4ac05bf00d95010a21b26169d8464",
+                            Level = 7,
+                            NoteCount = 692
+                        },
+                        new
+                        {
+                            SongId = 11,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "b7fa033ff43e1d8f6614f68f0a0859ffc445b945603c4ad6f78756efa4ea6c71",
+                            Level = 11,
+                            NoteCount = 972
                         });
                 });
 
