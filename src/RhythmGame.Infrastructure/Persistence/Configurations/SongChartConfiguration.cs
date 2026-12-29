@@ -34,9 +34,9 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 SongChart.Create(1, 6, SongDifficulty.Normal, 6, 559, "hash01"),
                 SongChart.Create(1, 6, SongDifficulty.Hard, 9, 841, "478f2d31d7be1a89401691ef85a33d2d783cb6b4d4d3d3db4d689d22a71d5a72"),
                 
-                SongChart.Create(4, 6, SongDifficulty.Normal, 12, 1751, "hash04"),
-                SongChart.Create(4, 4, SongDifficulty.Normal, 11, 1263, "hash04_4n"),
-                SongChart.Create(4, 4, SongDifficulty.Hard, 14, 1613, "hash04_4h"),
+                SongChart.Create(4, 6, SongDifficulty.Normal, 12, 1751, "a9c7400fdef5a08571295141c85bdb0a2022a7aca8cecdeee52b2e9c46e7c010"),
+                SongChart.Create(4, 4, SongDifficulty.Normal, 11, 1263, "c1e662b10fd2723b00343527d9b84bf0d480c9bdacf63298a5fc7de9bf4b6fe4"),
+                SongChart.Create(4, 4, SongDifficulty.Hard, 14, 1613, "330d006fb58b5d5a074b94dbb509dbe91b86a2fd5a6867b5b260dcd864c8ea38"),
 
                 SongChart.Create(5, 4, SongDifficulty.Normal, 4, 496, "hash05_4k"),
                 SongChart.Create(5, 4, SongDifficulty.Hard, 9, 567, "dda5c3cf9f30bee366d42215b046bfe0a44e5e334ca98ab71adcfb828d9deebd"),
@@ -73,13 +73,13 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 SongChart.Create(10, 4, SongDifficulty.Normal, 7, 676, "9996ba759dc0b47e76e4fecb6241b0d2a67e0b83c42efcff275758c690de1989"),
                 SongChart.Create(10, 4, SongDifficulty.Hard, 11, 958, "696f162127a3cbe8aa8081266668b92f232b1e88410f0ab5c50be7900a26d191"),
 
-                SongChart.Create(11, 6, SongDifficulty.Easy, 5, 380, "db77d7215e05ce9d735fb63c5a9c9e931c27923165b4afc6d285177979e9ec4f"),
-                SongChart.Create(11, 6, SongDifficulty.Normal, 8, 729, "5e724a41ddc445286fb4512a4699e414aa43e0a6516800d41ddca3809173bdab"),
-                SongChart.Create(11, 6, SongDifficulty.Hard, 12, 1026, "d775b41ef9930e929788d1e9bee39135e4f43a1e5d56de4c44edc9ff97127714"),
+                SongChart.Create(11, 6, SongDifficulty.Easy, 5, 380, "ab5b1fb7bc934b2e39f66fcc38811349c726993071ac4113ac1e85fc5524b56c"),
+                SongChart.Create(11, 6, SongDifficulty.Normal, 8, 729, "1ece3cfe67664553a5e488bacc6b5486017d1cdbd3fcb3402d5f6cc91c3fe28c"),
+                SongChart.Create(11, 6, SongDifficulty.Hard, 12, 1026, "a341bbbcf0b5e3c74a80144b856b367b5a1889142a66fcaa90ac7d40468c99f8"),
 
-                SongChart.Create(11, 4, SongDifficulty.Easy, 4, 368, "bbf9abf9fd21a370aab966fc92dfc00022ca800a751f36d3037a57cdcbe843b1"),
-                SongChart.Create(11, 4, SongDifficulty.Normal, 7, 692, "abab05bfd544d531abe21a4cad8331cbd5b4ac05bf00d95010a21b26169d8464"),
-                SongChart.Create(11, 4, SongDifficulty.Hard, 11, 972, "b7fa033ff43e1d8f6614f68f0a0859ffc445b945603c4ad6f78756efa4ea6c71")
+                SongChart.Create(11, 4, SongDifficulty.Easy, 4, 368, "ea11bbaadd98a06696269ccdc5f990f939d78af5d4221a399dd09eba2a969121"),
+                SongChart.Create(11, 4, SongDifficulty.Normal, 7, 692, "839d0ac06d4f5a07136a6512ec7d26666da6e11b82d10b66577ac43c3c1ff7c1"),
+                SongChart.Create(11, 4, SongDifficulty.Hard, 11, 972, "f3621710364556d638cf24c7d6ba9e92458f0ec0bbeecb0d42650a761b8bc113")
             );
         }
     }

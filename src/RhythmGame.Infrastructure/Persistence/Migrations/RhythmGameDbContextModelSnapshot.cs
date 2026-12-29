@@ -521,7 +521,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 4,
                             KeyMode = 6,
                             Difficulty = 2,
-                            ChartHash = "hash04",
+                            ChartHash = "a9c7400fdef5a08571295141c85bdb0a2022a7aca8cecdeee52b2e9c46e7c010",
                             Level = 12,
                             NoteCount = 1751
                         },
@@ -530,7 +530,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 4,
                             KeyMode = 4,
                             Difficulty = 2,
-                            ChartHash = "hash04_4n",
+                            ChartHash = "c1e662b10fd2723b00343527d9b84bf0d480c9bdacf63298a5fc7de9bf4b6fe4",
                             Level = 11,
                             NoteCount = 1263
                         },
@@ -539,7 +539,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 4,
                             KeyMode = 4,
                             Difficulty = 3,
-                            ChartHash = "hash04_4h",
+                            ChartHash = "330d006fb58b5d5a074b94dbb509dbe91b86a2fd5a6867b5b260dcd864c8ea38",
                             Level = 14,
                             NoteCount = 1613
                         },
@@ -800,7 +800,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 1,
-                            ChartHash = "db77d7215e05ce9d735fb63c5a9c9e931c27923165b4afc6d285177979e9ec4f",
+                            ChartHash = "ab5b1fb7bc934b2e39f66fcc38811349c726993071ac4113ac1e85fc5524b56c",
                             Level = 5,
                             NoteCount = 380
                         },
@@ -809,7 +809,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 2,
-                            ChartHash = "5e724a41ddc445286fb4512a4699e414aa43e0a6516800d41ddca3809173bdab",
+                            ChartHash = "1ece3cfe67664553a5e488bacc6b5486017d1cdbd3fcb3402d5f6cc91c3fe28c",
                             Level = 8,
                             NoteCount = 729
                         },
@@ -818,7 +818,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 3,
-                            ChartHash = "d775b41ef9930e929788d1e9bee39135e4f43a1e5d56de4c44edc9ff97127714",
+                            ChartHash = "a341bbbcf0b5e3c74a80144b856b367b5a1889142a66fcaa90ac7d40468c99f8",
                             Level = 12,
                             NoteCount = 1026
                         },
@@ -827,7 +827,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 1,
-                            ChartHash = "bbf9abf9fd21a370aab966fc92dfc00022ca800a751f36d3037a57cdcbe843b1",
+                            ChartHash = "ea11bbaadd98a06696269ccdc5f990f939d78af5d4221a399dd09eba2a969121",
                             Level = 4,
                             NoteCount = 368
                         },
@@ -836,7 +836,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 2,
-                            ChartHash = "abab05bfd544d531abe21a4cad8331cbd5b4ac05bf00d95010a21b26169d8464",
+                            ChartHash = "839d0ac06d4f5a07136a6512ec7d26666da6e11b82d10b66577ac43c3c1ff7c1",
                             Level = 7,
                             NoteCount = 692
                         },
@@ -845,7 +845,7 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 3,
-                            ChartHash = "b7fa033ff43e1d8f6614f68f0a0859ffc445b945603c4ad6f78756efa4ea6c71",
+                            ChartHash = "f3621710364556d638cf24c7d6ba9e92458f0ec0bbeecb0d42650a761b8bc113",
                             Level = 11,
                             NoteCount = 972
                         });
