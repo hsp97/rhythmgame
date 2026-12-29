@@ -800,54 +800,54 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 1,
-                            ChartHash = "b1bd3866e2dc77266fbd6983312f19aca1a5a715f31e5cbac4736581d1df0fa0",
+                            ChartHash = "f792b094faac5ac816b12bde7e17a16878275b8d421cd35b6d22f46dc17e5243",
                             Level = 5,
-                            NoteCount = 378
+                            NoteCount = 411
                         },
                         new
                         {
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 2,
-                            ChartHash = "33a7539584fd82a5b7b5b273c016369e371158ba98a8ed2e836153640e59773a",
+                            ChartHash = "58613383c4980160cf1d856ab1874fd908e4002cd3f3032405b3d98867d763f2",
                             Level = 8,
-                            NoteCount = 683
+                            NoteCount = 754
                         },
                         new
                         {
                             SongId = 11,
                             KeyMode = 6,
                             Difficulty = 3,
-                            ChartHash = "be60645a2e1bd778028b5cc3017bc496fbd5f649e4d313631274fc92e485ee4b",
+                            ChartHash = "f2193a7ef7b4b962bcbe58d643f72ca6e45af97eb5387b559e4a18a62bebc032",
                             Level = 12,
-                            NoteCount = 922
+                            NoteCount = 948
                         },
                         new
                         {
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 1,
-                            ChartHash = "047ca7a25704e0291f47d2b099fcd9c43c434373314c8ac2d63efc93f2ad105b",
+                            ChartHash = "d9c1bd33750e53f95de3cb97db2bc8f40db24609ce05cc04b267917188302587",
                             Level = 4,
-                            NoteCount = 368
+                            NoteCount = 401
                         },
                         new
                         {
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 2,
-                            ChartHash = "3e7568ada5f606e224955f8b09d7d04c68c2ad366298ae2dc37f1a8c3541306c",
+                            ChartHash = "7a79a3d8229778fbeaf77abcaecc14020c3b28f25abec2bdb8e7ee23f198d62b",
                             Level = 7,
-                            NoteCount = 671
+                            NoteCount = 748
                         },
                         new
                         {
                             SongId = 11,
                             KeyMode = 4,
                             Difficulty = 3,
-                            ChartHash = "f0e7a2932c8a67ac2d24db0d10cf5c6d2ce3dfb82f039caca3856ca8c2b339d0",
+                            ChartHash = "b64888b60b15797f426081476872afc02c6552763a50279b602a89c7264d6ece",
                             Level = 11,
-                            NoteCount = 916
+                            NoteCount = 943
                         });
                 });
 
