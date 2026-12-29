@@ -32,6 +32,7 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
             // 시드데이터
             builder.HasData(
                 SongChart.Create(1, 6, SongDifficulty.Normal, 6, 559, "hash01"),
+                SongChart.Create(1, 6, SongDifficulty.Hard, 9, 841, "478f2d31d7be1a89401691ef85a33d2d783cb6b4d4d3d3db4d689d22a71d5a72"),
                 
                 SongChart.Create(4, 6, SongDifficulty.Normal, 12, 1751, "hash04"),
                 SongChart.Create(4, 4, SongDifficulty.Normal, 11, 1263, "hash04_4n"),
