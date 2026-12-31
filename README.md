@@ -77,6 +77,7 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 | POST | `/me/pullGacha` | 가챠 (`Idempotency-Key`) |
 | GET | `/me/pity` · POST `/me/pity/exchange` | 천장 상태/교환 |
 | GET | `/me/gacha/history` | 가챠 이력 |
+| GET | `/me/records` | 키모드·난이도별 내 최고 클리어율(%) |
 | POST | `/me/play/start` · `/me/play/complete` | 플레이 세션/결과 (**`keyMode` 포함**) |
 | GET | `/ranking/songs/{id}?keyMode=` · `/ranking/songs/{id}/me?keyMode=` | **키모드별** 랭킹/내 등수 |
 | GET | `/checkhealth` | 헬스체크 |

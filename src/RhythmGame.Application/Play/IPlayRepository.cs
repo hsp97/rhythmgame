@@ -15,5 +15,8 @@ namespace RhythmGame.Application.Play
 
         // 의심 로그 추가
         void AddSuspiciousLog(SuspiciousLog log);
+
+        // 유저가 클리어한 채보별 최고 클리어율
+        Task<IReadOnlyList<ClearRecordDto>> GetClearRecordsAsync(long userId, CancellationToken ct = default);
     }
 }

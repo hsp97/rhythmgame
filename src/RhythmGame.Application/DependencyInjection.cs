@@ -43,6 +43,7 @@ namespace RhythmGame.Application
             services.AddScoped<GetGachaHistoryUseCase>();
             services.AddScoped<StartPlaySessionUseCase>();
             services.AddScoped<CompletePlaySessionUseCase>();
+            services.AddScoped<GetClearRecordsUseCase>();
             services.AddScoped<GoogleLoginUseCase>();
             services.AddScoped<GetRankingUseCase>();
 

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RhythmGame.Application.Play;
 using RhythmGame.Domain.Entities;
+using RhythmGame.Domain.Play;
 
 namespace RhythmGame.Infrastructure.Persistence
 {
@@ -31,6 +32,37 @@ namespace RhythmGame.Infrastructure.Persistence
         public void AddSuspiciousLog(SuspiciousLog log)
         {
             _db.SuspiciousLogs.Add(log);
+        }
+
+        public async Task<IReadOnlyList<ClearRecordDto>> GetClearRecordsAsync(long userId, CancellationToken ct = default)
+        {
+            var best = await _db.Scores
+                .AsNoTracking()
+                .Where(s => s.UserId == userId)
+                .Select(s => new
+                {
+                    s.SongId,
+                    s.KeyMode,
+                    s.Difficulty,
+                    s.Miss,
+                    Total = s.Perfect + s.Great + s.Good + s.Miss
+                })
+                // 실패한 플레이는 제외 (PlayResultEvaluator와 같은 기준)
+                .Where(s => s.Total > 0 && s.Miss <= s.Total * PlayConst.ClearFailMissRatio)
+                .GroupBy(s => new { s.SongId, s.KeyMode, s.Difficulty })
+                .Select(g => new
+                {
+                    g.Key.SongId,
+                    g.Key.KeyMode,
+                    g.Key.Difficulty,
+                    ClearRate = g.Max(s => 100.0 * (s.Total - s.Miss) / s.Total)
+                })
+                .OrderBy(r => r.SongId).ThenBy(r => r.KeyMode).ThenBy(r => r.Difficulty)
+                .ToListAsync(ct);
+
+            return best
+                .Select(r => new ClearRecordDto(r.SongId, r.KeyMode, r.Difficulty.ToString(), r.ClearRate))
+                .ToList();
         }
     }
 }

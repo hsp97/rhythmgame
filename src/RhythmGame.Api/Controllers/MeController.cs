@@ -26,6 +26,7 @@ namespace RhythmGame.Api.Controllers
         private readonly GetGachaHistoryUseCase _getGachaHistoryUseCase;
         private readonly StartPlaySessionUseCase _startPlaySessionUseCase;
         private readonly CompletePlaySessionUseCase _completePlaySessionUseCase;
+        private readonly GetClearRecordsUseCase _getClearRecordsUseCase;
         private readonly IRateLimiter _rateLimiter;
 
         public MeController(
@@ -38,6 +39,7 @@ namespace RhythmGame.Api.Controllers
             GetGachaHistoryUseCase getGachaHistoryUseCase,
             StartPlaySessionUseCase startPlaySessionUseCase,
             CompletePlaySessionUseCase completePlaySessionUseCase,
+            GetClearRecordsUseCase getClearRecordsUseCase,
             IRateLimiter rateLimiter
             )
         {
@@ -50,6 +52,7 @@ namespace RhythmGame.Api.Controllers
             _getGachaHistoryUseCase = getGachaHistoryUseCase;
             _startPlaySessionUseCase = startPlaySessionUseCase;
             _completePlaySessionUseCase = completePlaySessionUseCase;
+            _getClearRecordsUseCase = getClearRecordsUseCase;
             _rateLimiter = rateLimiter;
         }
 
@@ -183,6 +186,18 @@ namespace RhythmGame.Api.Controllers
             var history = await _getGachaHistoryUseCase.ExecuteAsync(userId, ct);
 
             return Ok(history);
+        }
+
+        // 채보별 내 최고 클리어율 (클리어한 채보만)
+        [HttpGet("records")]
+        public async Task<ActionResult<IReadOnlyList<ClearRecordDto>>> ClearRecords(CancellationToken ct = default)
+        {
+            if (_currentUser.UserId is not long userId)
+            {
+                return Unauthorized();
+            }
+
+            return Ok(await _getClearRecordsUseCase.ExecuteAsync(userId, ct));
         }
 
         // 플레이 시작
