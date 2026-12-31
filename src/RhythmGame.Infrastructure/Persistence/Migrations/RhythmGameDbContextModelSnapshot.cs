@@ -611,36 +611,36 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 7,
                             KeyMode = 6,
                             Difficulty = 2,
-                            ChartHash = "07a37ffe55b2b86fb4a899b04cdaa416a9cee009faf648c8355b2f1339f167cf",
+                            ChartHash = "92b1da272013a3e1c5910b449222c87cd32a2ad5e57e393d2277ca59356a2620",
                             Level = 10,
-                            NoteCount = 553
+                            NoteCount = 551
                         },
                         new
                         {
                             SongId = 7,
                             KeyMode = 4,
                             Difficulty = 2,
-                            ChartHash = "917233f2300c773ece34ed935951fb0f2a4eac4ab34b83b96b89a5b61cf24ad1",
+                            ChartHash = "c596b9616263e797ca46fc0e4e300ad87b4ae806c57731cfcbd7bd5851068f98",
                             Level = 10,
-                            NoteCount = 528
+                            NoteCount = 526
                         },
                         new
                         {
                             SongId = 7,
                             KeyMode = 6,
                             Difficulty = 1,
-                            ChartHash = "421efca2d05691b055c7ce390dea7d99a8bf4789f16e4f62ef32bbac41d409ae",
+                            ChartHash = "3756fa00041175ef453688229e3f10df157fed89a0e1e10a0c3d84f48fe03633",
                             Level = 5,
-                            NoteCount = 409
+                            NoteCount = 407
                         },
                         new
                         {
                             SongId = 7,
                             KeyMode = 4,
                             Difficulty = 1,
-                            ChartHash = "e17cdd6b101c25fca38ec3e9c5c3675cf3c05d2a41a466dd382502b819c0c042",
+                            ChartHash = "857133b25cdfdaf65789faaf32281d070c3f79650732a2d0addf5fd36f873312",
                             Level = 6,
-                            NoteCount = 434
+                            NoteCount = 432
                         },
                         new
                         {
