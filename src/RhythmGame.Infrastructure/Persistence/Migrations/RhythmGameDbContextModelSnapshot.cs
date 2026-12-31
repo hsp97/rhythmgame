@@ -539,18 +539,18 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             SongId = 4,
                             KeyMode = 4,
                             Difficulty = 3,
-                            ChartHash = "9c382c3ecd64e7befa55cb8f0f88ce07ed905ccaf607ee02ea87ece9612ef16f",
+                            ChartHash = "5a3e8b22604e5ea8f432de661f8eaa86c8ba7ad469a796e78200e03b1170a306",
                             Level = 14,
-                            NoteCount = 1131
+                            NoteCount = 1362
                         },
                         new
                         {
                             SongId = 4,
                             KeyMode = 6,
                             Difficulty = 3,
-                            ChartHash = "017beac615cf7d7aa019137343ecef16a5bcbd8a61793fe7f8c77a2b74fd59b1",
+                            ChartHash = "743a1ac2144938183eabec2df9aca16ba7079f557f98cff0ff77e6ac7e9c9c05",
                             Level = 15,
-                            NoteCount = 1192
+                            NoteCount = 1437
                         },
                         new
                         {

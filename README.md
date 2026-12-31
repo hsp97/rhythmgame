@@ -51,7 +51,14 @@ Infrastructure → EF Core · Redis 구현 (Application 포트 구현 + Domain �
 > 해당 리듬게임에서는 다중 접근 update 같은 고경합 상황은 없다고 판단
 
 ### 랭킹 — Redis ZSET (키모드별 비정규화 캐시)
-"내 등수" 조회가 SQL에선 O(N), ZSET `ZREVRANK`로 **O(log N)**. 키를 **`rank:song:{songId}:{keyMode}`** 로 설계해 **난이도(4/6키)별 리더보드를 분리** — 노트 수가 달라 최고점이 다른 두 모드를 한 판에 섞지 않는다. **원본은 `scores` 테이블**, ZSET은 DB commit 후 갱신하는 캐시(유실 시 재구축)
+`scores`가 원본이다. DB 커밋 후 Redis ZSET에 사용자별 최고점을 반영하고, 내 등수는 `ZREVRANK`로 조회한다. 곡과 키 수별로 `rank:song:{songId}:{keyMode}`를 사용한다. Easy와 Hard에는 각각 `:easy`, `:hard`를 붙인다.
+
+#### 끝까지 걸어가고 싶어 기록 이관
+
+- API 시작 시 `RestoreWalkToEndHardDensity`가 Hard 채보를 갱신한 다음 `MoveWalkToEndNormalScoresToHard`가 곡 ID 4의 기존 4키·6키 Normal 플레이를 같은 키 수의 Hard로 한 번만 옮긴다. 배포할 때 구버전 API의 플레이 제출을 먼저 마치고 새 API를 시작한다.
+- 각 기록의 판정 합을 원래 노트 수로 사용한다. 새 노트 수는 4키 1,362개, 6키 1,437개다. 판정과 최대 콤보를 비율에 맞게 반올림하고 클리어 여부를 유지한 뒤 서버 배점으로 점수를 계산한다. 음수 또는 판정 합이 0인 기록은 제외한다. 기존 Hard 기록과 지급한 보상은 유지한다.
+- 네 리더보드는 키 끝에 `:v2`를 붙인다. 캐시가 없으면 첫 조회나 제출 때 DB에서 사용자별 최고점을 불러온다. 이관 이후 플레이한 Normal 기록은 새 Normal 랭킹에 반영된다.
+- 이관 전 값은 `walk_to_end_normal_score_backup`에 기록 ID별로 보관한다. 마이그레이션을 되돌리면 그 ID만 복원한다. 롤백 시에는 API를 내리고 해당 곡의 랭킹 캐시도 배포 버전에 맞춰 점검한다.
 
 ### 서버 권위 & 다층 치트 방지
 점수·보상을 **클라가 보낸 숫자 대신 서버가 판정 카운트로 직접 산정**. 방어를 계층으로 쌓았다:
