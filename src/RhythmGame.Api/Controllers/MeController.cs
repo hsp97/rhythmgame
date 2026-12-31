@@ -188,7 +188,7 @@ namespace RhythmGame.Api.Controllers
             return Ok(history);
         }
 
-        // 채보별 내 최고 클리어율 (클리어한 채보만)
+        // 채보별 내 최고 정확도 (클리어한 채보만)
         [HttpGet("records")]
         public async Task<ActionResult<IReadOnlyList<ClearRecordDto>>> ClearRecords(CancellationToken ct = default)
         {

@@ -44,6 +44,7 @@ namespace RhythmGame.Infrastructure.Persistence
                     s.SongId,
                     s.KeyMode,
                     s.Difficulty,
+                    s.ScoreValue,
                     s.Miss,
                     Total = s.Perfect + s.Great + s.Good + s.Miss
                 })
@@ -55,7 +56,8 @@ namespace RhythmGame.Infrastructure.Persistence
                     g.Key.SongId,
                     g.Key.KeyMode,
                     g.Key.Difficulty,
-                    ClearRate = g.Max(s => 100.0 * (s.Total - s.Miss) / s.Total)
+                    // 판정 점수 합 / 전부 PERFECT일 때의 점수
+                    ClearRate = g.Max(s => 100.0 * s.ScoreValue / (s.Total * PlayConst.PerfectScore))
                 })
                 .OrderBy(r => r.SongId).ThenBy(r => r.KeyMode).ThenBy(r => r.Difficulty)
                 .ToListAsync(ct);

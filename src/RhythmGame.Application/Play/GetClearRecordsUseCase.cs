@@ -1,6 +1,6 @@
 ﻿namespace RhythmGame.Application.Play
 {
-    // 곡 선택 목록에 표시할 내 채보별 최고 클리어율
+    // 곡 선택 목록에 표시할 내 채보별 최고 정확도
     public class GetClearRecordsUseCase
     {
         private readonly IPlayRepository _playRepository;
