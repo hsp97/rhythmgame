@@ -42,7 +42,8 @@ namespace RhythmGame.Infrastructure.Persistence.Configurations
                 Song.Seed(8, "트릭컬 메인 브금. (트릭컬 리바이브 ost)", 156, 124136, false, SongRarity.SR, true),
                 Song.Seed(9, "마음 닿은 봄 (Full ver.)", 76, 232153, false, SongRarity.SR, true),
                 Song.Seed(10, "Kira Kira ☆ Kishya", 170, 129289, false, SongRarity.SR, true),
-                Song.Seed(11, "엘리아스 프론티어 - 죽음", 150, 140267, false, SongRarity.SSR, true)
+                Song.Seed(11, "엘리아스 프론티어 - 죽음", 150, 140267, false, SongRarity.SSR, true),
+                Song.Seed(12, "엘리아스 프론티어 - Ex-CrayonKnight", 108, 129600, false, SongRarity.SSR, true)
             );
 
         }

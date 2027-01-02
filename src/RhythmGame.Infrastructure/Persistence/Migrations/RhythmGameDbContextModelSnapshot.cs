@@ -462,6 +462,16 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             IsPlayable = true,
                             Rarity = 3,
                             Title = "엘리아스 프론티어 - 죽음"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Bpm = 108m,
+                            DurationMs = 129600,
+                            IsFree = false,
+                            IsPlayable = true,
+                            Rarity = 3,
+                            Title = "엘리아스 프론티어 - Ex-CrayonKnight"
                         });
                 });
 
@@ -875,6 +885,60 @@ namespace RhythmGame.Infrastructure.Persistence.Migrations
                             ChartHash = "b64888b60b15797f426081476872afc02c6552763a50279b602a89c7264d6ece",
                             Level = 11,
                             NoteCount = 943
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 6,
+                            Difficulty = 1,
+                            ChartHash = "2c1b922c1e7eab4156380555120a52299bf69f650bcb7b3cd11544189508d526",
+                            Level = 5,
+                            NoteCount = 461
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 6,
+                            Difficulty = 2,
+                            ChartHash = "790e9d3bb29f8967c97292c58d68a50a6fa9540c600e133b9032d07af44b6c4c",
+                            Level = 10,
+                            NoteCount = 836
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 6,
+                            Difficulty = 3,
+                            ChartHash = "1ca67f3c3e4ec86df8995366a7b4a7efb483709cc4309fb35cc6ba8abe14ceac",
+                            Level = 15,
+                            NoteCount = 1139
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 4,
+                            Difficulty = 1,
+                            ChartHash = "3d992750c524bb28ed8eab75d82ecc502c00e06f4207a2808d5d15759be59d75",
+                            Level = 5,
+                            NoteCount = 448
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 4,
+                            Difficulty = 2,
+                            ChartHash = "a48f7d44117c26c4385172aa67facd7a4628ae18756fa7b43fa132aa126fc6a6",
+                            Level = 10,
+                            NoteCount = 822
+                        },
+                        new
+                        {
+                            SongId = 12,
+                            KeyMode = 4,
+                            Difficulty = 3,
+                            ChartHash = "2eba25ab24b35044f02c9d32ec23d3778c03c881a9eedd7df8e314800b571af9",
+                            Level = 15,
+                            NoteCount = 1112
                         });
                 });
 
