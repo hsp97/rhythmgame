@@ -42,6 +42,8 @@ namespace RhythmGame.Infrastructure
             services.AddScoped<IGachaRepository, GachaRepository>();
 
             services.AddScoped<IPlayRepository, PlayRepository>();
+            // 경기 확정 작업과 복귀 조회마다 해당 범위의 DB 컨텍스트를 사용한다.
+            services.AddScoped<RhythmGame.Application.Pvp.IDuelResultStore, DuelResultStore>();
             
             // JWT 옵션 등록 (appsetting.json)
             services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));

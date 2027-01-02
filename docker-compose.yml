@@ -10,6 +10,8 @@ services:
     restart: unless-stopped
     logging: *default-logging
     environment:
+      # Unity 빌드의 Version과 같은 문자열로 지정한다.
+      ClientVersion__Latest: "${CLIENT_LATEST_VERSION:-1.0}"
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=rhythmgame;Username=rhythm;Password=${POSTGRES_PASSWORD}"
       Redis: "redis:6379"

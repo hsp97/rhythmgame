@@ -3,6 +3,8 @@ using NBomber.Http.CSharp;
 using System.Net.Http.Json;
 
 var httpClient = new HttpClient();
+// 부하 테스트 로그인에도 실제 배포 버전 헤더를 넣는다.
+httpClient.DefaultRequestHeaders.Add("X-Client-Version", Environment.GetEnvironmentVariable("CLIENT_LATEST_VERSION") ?? "1.0");
 var baseUrl = "http://localhost:5258";   // 서버 주소 (HTTP 포트)
 
 /*

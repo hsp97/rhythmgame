@@ -22,9 +22,17 @@ builder.Host.UseSerilog((context, config) =>
 
 builder.Services.AddControllers();
 
+// Unity Player Settings의 Version과 맞춘다. 배포 시 ClientVersion__Latest로 지정한다.
+builder.Services.AddSingleton(new ClientRelease(builder.Configuration["ClientVersion:Latest"] ?? "1.0"));
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddJwtAuthentication(builder.Configuration);
+// 방은 두 요청이 공유하되 플레이어 인증과 곡 권한 조회는 기존 요청 범위를 사용한다.
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<RhythmGame.Application.Pvp.DuelRooms>();
+// 두 연결이 모두 끊겨도 유예 만료와 결과 저장을 진행한다.
+builder.Services.AddHostedService<RhythmGame.Api.DuelRoomWorker>();
 
 builder.Services.AddHttpContextAccessor();  // 이게 있어야 IHttpContextAccessor 주입가능
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();  // IHttpContextAccessor 주입받음
@@ -93,6 +101,7 @@ if (app.Environment.IsDevelopment())
 app.UseAuthentication();    // 토큰 선 검증
 app.UseAuthorization();     // user auth 통과 여부 결정
 
+app.UseWebSockets();
 app.MapControllers();
 
 app.Run();
